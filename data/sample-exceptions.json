@@ -1,0 +1,11 @@
+{
+  "exceptions": [
+    {
+      "settingId": "CIS-18.10.8.3",
+      "reason": "Autoplay is controlled by the endpoint product; the GPO is not needed on servers.",
+      "owner": "Endpoint team",
+      "approvedBy": "CISO",
+      "expires": "2027-03-31"
+    }
+  ]
+}

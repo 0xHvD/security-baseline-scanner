@@ -1,0 +1,33 @@
+# build output
+bin/
+obj/
+publish/
+
+# generated reports (contain confidential directory data)
+reports/
+
+# IDE and OS
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+.DS_Store
+
+# test results
+TestResults/
+
+# downloaded baseline packages (they stay outside the repository)
+microsoft-security-baselines/
+# CIS Benchmark PDFs (licensed by CIS; the catalogs are built from them by tools/extract_baseline_cis_pdf.py)
+cis-benchmarks/
+security-baselines/
+# Sources of further baselines (BSI SiSyPHuS documents, spreadsheet and GPO backups); the catalogs are built from them
+baselines-benchmarks/
+
+# Python bytecode of the generators in tools/
+__pycache__/
+
+# internal notes: plans, tasks, open points, source material (they stay on the computer of the maintainer)
+/internal/
+CLAUDE.md

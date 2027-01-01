@@ -1,0 +1,471 @@
+{
+  "description": "The sources of the baseline catalogs to be built. Checked by tools/check_baseline_sources.py against a folder outside the repository. 'files' are glob patterns relative to the folder of the entry, matched without regard to case; 'required' entries must be there before the catalog can be built. Versions are those of the research of 2026-12-02; update them when the download says otherwise.",
+  "researched": "2026-12-02",
+  "sources": [
+    {
+      "id": "cis-win11",
+      "baseline": "CIS Microsoft Windows 11 Enterprise Benchmark",
+      "version": "5.1.1",
+      "kind": "cis",
+      "folder": "cis/win11-enterprise",
+      "files": [
+        {
+          "what": "Benchmark PDF",
+          "pattern": "*.pdf",
+          "required": true
+        },
+        {
+          "what": "Build Kit (GPO backups)",
+          "pattern": "*.zip",
+          "required": true
+        },
+        {
+          "what": "list of the recommendations (Excel or XCCDF)",
+          "pattern": "*.xlsx|*.xml",
+          "required": false
+        }
+      ],
+      "note": "replaces the catalog of version 4.0.0; Defender recommendations are in the separate Defender Antivirus benchmark since 5.1.0"
+    },
+    {
+      "id": "cis-win10",
+      "baseline": "CIS Microsoft Windows 10 Enterprise Benchmark",
+      "version": "4.0.0",
+      "kind": "cis",
+      "folder": "cis/win10-enterprise",
+      "files": [
+        {
+          "what": "Benchmark PDF",
+          "pattern": "*.pdf",
+          "required": true
+        },
+        {
+          "what": "Build Kit (GPO backups)",
+          "pattern": "*.zip",
+          "required": true
+        },
+        {
+          "what": "list of the recommendations (Excel or XCCDF)",
+          "pattern": "*.xlsx|*.xml",
+          "required": false
+        }
+      ],
+      "note": "new catalog; the open audit definitions have the same version (Microsoft Windows 10-CIS-4.0.0) for a cross-check"
+    },
+    {
+      "id": "cis-server2022",
+      "baseline": "CIS Microsoft Windows Server 2022 Benchmark",
+      "version": "5.1.0",
+      "kind": "cis",
+      "folder": "cis/server2022",
+      "files": [
+        {
+          "what": "Benchmark PDF",
+          "pattern": "*.pdf",
+          "required": true
+        },
+        {
+          "what": "Build Kit (GPO backups for L1/L2, domain controller and member server)",
+          "pattern": "*.zip",
+          "required": true
+        },
+        {
+          "what": "list of the recommendations (Excel or XCCDF)",
+          "pattern": "*.xlsx|*.xml",
+          "required": false
+        }
+      ],
+      "note": "replaces the catalog of version 3.0.0"
+    },
+    {
+      "id": "cis-server2025",
+      "baseline": "CIS Microsoft Windows Server 2025 Benchmark",
+      "version": "2.1.1",
+      "kind": "cis",
+      "folder": "cis/server2025",
+      "files": [
+        {
+          "what": "Benchmark PDF",
+          "pattern": "*.pdf",
+          "required": true
+        },
+        {
+          "what": "Build Kit (GPO backups for L1/L2, domain controller and member server)",
+          "pattern": "*.zip",
+          "required": true
+        },
+        {
+          "what": "list of the recommendations (Excel or XCCDF)",
+          "pattern": "*.xlsx|*.xml",
+          "required": false
+        }
+      ],
+      "note": "new catalog; the CIS announcement of September 2026 says 2.1.0, the benchmark page 2.1.1"
+    },
+    {
+      "id": "microsoft-win11-26h2",
+      "baseline": "Windows 11 v26H2 Security Baseline",
+      "version": "v2",
+      "kind": "microsoft",
+      "folder": "microsoft",
+      "files": [
+        {
+          "what": "baseline package",
+          "pattern": "Windows 11 v26H2 Security Baseline*.zip",
+          "required": true
+        }
+      ],
+      "note": "gives microsoft-win11-26h2 (build 26300); the v2 package enables Administrator protection"
+    },
+    {
+      "id": "microsoft-win11-25h2",
+      "baseline": "Windows 11 v25H2 Security Baseline",
+      "version": "",
+      "kind": "microsoft",
+      "folder": "microsoft",
+      "files": [
+        {
+          "what": "baseline package",
+          "pattern": "Windows 11 v25H2 Security Baseline*.zip",
+          "required": true
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "microsoft-win10-22h2",
+      "baseline": "Windows 10 v22H2 Security Baseline",
+      "version": "",
+      "kind": "microsoft",
+      "folder": "microsoft",
+      "files": [
+        {
+          "what": "baseline package",
+          "pattern": "Windows 10 version 22H2 Security Baseline*.zip",
+          "required": true
+        }
+      ],
+      "note": "the last baseline for Windows 10 (end of support 2025-10-14)"
+    },
+    {
+      "id": "microsoft-server2022",
+      "baseline": "Windows Server 2022 Security Baseline",
+      "version": "",
+      "kind": "microsoft",
+      "folder": "microsoft",
+      "files": [
+        {
+          "what": "baseline package",
+          "pattern": "Windows Server 2022 Security Baseline*.zip",
+          "required": true
+        }
+      ],
+      "note": "gives microsoft-server2022-dc (replaces the catalog from the open audit definitions) and microsoft-server2022-ms (new)"
+    },
+    {
+      "id": "microsoft-win10-server-20h2",
+      "baseline": "Windows 10 and Windows Server v20H2 Security Baseline",
+      "version": "FINAL",
+      "kind": "microsoft",
+      "folder": "microsoft",
+      "files": [
+        {
+          "what": "baseline package",
+          "pattern": "Windows 10 Version 20H2 and Windows Server Version 20H2 Security Baseline*.zip",
+          "required": true
+        }
+      ],
+      "note": "gives microsoft-win10-20h2 (--role client) and microsoft-server20h2-dc / -ms; both systems are out of support"
+    },
+    {
+      "id": "microsoft-server2019",
+      "baseline": "Windows 10 Version 1809 and Windows Server 2019 Security Baseline",
+      "version": "",
+      "kind": "microsoft",
+      "folder": "microsoft",
+      "files": [
+        {
+          "what": "baseline package",
+          "pattern": "Windows 10 Version 1809 and Windows Server 2019 Security Baseline*.zip",
+          "required": true
+        }
+      ],
+      "note": "gives microsoft-server2019-dc and microsoft-server2019-ms; the GPOs of Windows 10 1809 (Computer, User, BitLocker) are not read for a server role"
+    },
+    {
+      "id": "microsoft-server2025",
+      "baseline": "Windows Server 2025 Security Baseline",
+      "version": "2602",
+      "kind": "microsoft",
+      "folder": "microsoft",
+      "files": [
+        {
+          "what": "baseline package",
+          "pattern": "Windows Server 2025 Security Baseline*.zip",
+          "required": true
+        }
+      ],
+      "note": "gives microsoft-server2025-dc and microsoft-server2025-ms; the 2602 package has no GPO backups, tools/extract_baseline_sct.py reads Documentation/MSFT-WS2025-v2602.PolicyRules"
+    },
+    {
+      "id": "cis-win7",
+      "baseline": "CIS Microsoft Windows 7 Workstation Benchmark (archived)",
+      "version": "3.2.0",
+      "kind": "cis",
+      "folder": "cis/win7",
+      "files": [
+        {
+          "what": "Benchmark PDF",
+          "pattern": "*.pdf",
+          "required": true
+        }
+      ],
+      "note": "tools/extract_baseline_cis_pdf.py --legacy with --encoding-source CIS Microsoft Windows Server 2016 STIG Benchmark v3.0.0; archived, no further versions"
+    },
+    {
+      "id": "cis-win81",
+      "baseline": "CIS Microsoft Windows 8.1 Workstation Benchmark (archived)",
+      "version": "2.4.0",
+      "kind": "cis",
+      "folder": "cis/win81",
+      "files": [
+        {
+          "what": "Benchmark PDF",
+          "pattern": "*.pdf",
+          "required": true
+        }
+      ],
+      "note": "tools/extract_baseline_cis_pdf.py --legacy with --encoding-source CIS Microsoft Windows Server 2016 STIG Benchmark v3.0.0; archived, no further versions"
+    },
+    {
+      "id": "cis-winxp",
+      "baseline": "CIS Microsoft Windows XP Benchmark (imported, archived)",
+      "version": "3.1.0",
+      "kind": "cis",
+      "folder": "cis/winxp",
+      "files": [
+        {
+          "what": "Benchmark PDF",
+          "pattern": "*.pdf",
+          "required": true
+        }
+      ],
+      "note": "tools/extract_baseline_cis_pdf.py --legacy with --encoding-source CIS Microsoft Windows Server 2016 STIG Benchmark v3.0.0; archived, no further versions"
+    },
+    {
+      "id": "cis-edge",
+      "baseline": "CIS Microsoft Edge Benchmark",
+      "version": "5.0.1",
+      "kind": "cis",
+      "folder": "cis/edge",
+      "files": [
+        {
+          "what": "Benchmark PDF",
+          "pattern": "*.pdf",
+          "required": true
+        }
+      ],
+      "note": "application microsoft-edge: tools/extract_baseline_cis_pdf.py --application microsoft-edge --area-level 1; computer policies only, user policies are named in the note"
+    },
+    {
+      "id": "cis-chrome",
+      "baseline": "CIS Google Chrome Benchmark (archived)",
+      "version": "3.0.0",
+      "kind": "cis",
+      "folder": "cis/chrome",
+      "files": [
+        {
+          "what": "Benchmark PDF",
+          "pattern": "*.pdf",
+          "required": true
+        }
+      ],
+      "note": "application google-chrome: tools/extract_baseline_cis_pdf.py --application google-chrome --area-level 1 --archived; chosen over the current Group Policy benchmark v1.1.1"
+    },
+    {
+      "id": "cis-firefox-esr",
+      "baseline": "CIS Mozilla Firefox ESR GPO Benchmark",
+      "version": "1.0.1",
+      "kind": "cis",
+      "folder": "cis/firefox",
+      "files": [
+        {
+          "what": "Benchmark PDF",
+          "pattern": "*.pdf",
+          "required": true
+        }
+      ],
+      "note": "application mozilla-firefox: tools/extract_baseline_cis_pdf.py --application mozilla-firefox --minimum-version 60 --area-level 2 --area \"Mozilla Firefox\""
+    },
+    {
+      "id": "cis-firefox102",
+      "baseline": "CIS Mozilla Firefox 102 ESR Benchmark",
+      "version": "1.0.0",
+      "kind": "cis",
+      "folder": "cis/firefox",
+      "files": [
+        {
+          "what": "Benchmark PDF",
+          "pattern": "*.pdf",
+          "required": true
+        }
+      ],
+      "note": "application mozilla-firefox, archived, about:config preferences: tools/extract_baseline_cis_pdf.py --application mozilla-firefox --minimum-version 102 --maximum-version 102 --archived --preferences --area-level 1"
+    },
+    {
+      "id": "bsi-win10",
+      "baseline": "BSI SiSyPHuS Win10 (hardening and logging)",
+      "version": "V1.1",
+      "kind": "bsi",
+      "folder": "bsi-sysiphus",
+      "files": [
+        {
+          "what": "GPO backups (six)",
+          "pattern": "**/Workpackage12_GPOs_V1_1/*Backup.xml",
+          "required": true
+        },
+        {
+          "what": "spreadsheet of the hardening recommendations",
+          "pattern": "Workpackage11_Einstellungen_Haertungsempfehlung_V1_1.xlsx",
+          "required": true
+        },
+        {
+          "what": "hardening recommendations (PDF)",
+          "pattern": "Konfigurationsempfehlungen_zur_Haertung_von_Windows_10.pdf",
+          "required": true
+        },
+        {
+          "what": "logging recommendations (PDF)",
+          "pattern": "Empfehlung_zur_Konfiguration_der_Protokollierung_Win_10.pdf",
+          "required": true
+        }
+      ],
+      "note": "tools/extract_baseline_bsi.py; the titles come from the BSI finding lists and the spreadsheet of the Microsoft baseline 1809"
+    },
+    {
+      "id": "policy-analyzer",
+      "baseline": "Policy Analyzer (Security Compliance Toolkit)",
+      "version": "",
+      "kind": "tool",
+      "folder": "microsoft",
+      "files": [
+        {
+          "what": "tool package",
+          "pattern": "PolicyAnalyzer.zip",
+          "required": false
+        }
+      ],
+      "note": "optional: compare the generated catalogs with the .PolicyRules of the baselines"
+    },
+    {
+      "id": "cis-defender-antivirus",
+      "baseline": "CIS Microsoft Defender Antivirus Benchmark",
+      "version": "1.0.1",
+      "kind": "cis",
+      "folder": "cis/defender-antivirus",
+      "files": [
+        {
+          "what": "Benchmark PDF",
+          "pattern": "*.pdf",
+          "required": true
+        }
+      ],
+      "note": "catalog cis-defender, application microsoft-defender-antivirus: tools/extract_baseline_cis_pdf.py --application microsoft-defender-antivirus --area-level 2 --windows-versions win10,win11,server2019,server2022,server2025; checked only next to a CIS baseline"
+    },
+    {
+      "id": "cis-defender-intune",
+      "baseline": "CIS Microsoft Intune for Microsoft Defender Antivirus Benchmark",
+      "version": "1.0.1",
+      "kind": "cis",
+      "folder": "cis/defender-antivirus-intune",
+      "files": [
+        {
+          "what": "Benchmark PDF",
+          "pattern": "*.pdf",
+          "required": true
+        }
+      ],
+      "note": "catalog cis-defender-intune for computers managed by MDM: tools/extract_baseline_cis_pdf.py --application microsoft-defender-antivirus --management mdm --area-level 2 --windows-versions win10,win11; not tested on a live computer yet"
+    },
+    {
+      "id": "cis-server2019",
+      "baseline": "CIS Microsoft Windows Server 2019 Benchmark",
+      "version": "5.0.1",
+      "kind": "cis",
+      "folder": "cis/server2019",
+      "files": [
+        {
+          "what": "Benchmark PDF",
+          "pattern": "*.pdf",
+          "required": true
+        }
+      ],
+      "note": "catalog cis-server2019 (domain controllers and member servers): tools/extract_baseline_cis_pdf.py --windows-versions server2019 --membership joined"
+    },
+    {
+      "id": "finding-lists",
+      "baseline": "finding lists of the baselines (csv, MIT; origin: NOTICE.md)",
+      "version": "",
+      "kind": "crosscheck",
+      "folder": "finding-lists",
+      "files": [
+        {
+          "what": "finding list Microsoft Windows 11 25H2 (machine)",
+          "pattern": "finding_list_msft_security_baseline_windows_11_25h2_machine.csv",
+          "required": false
+        },
+        {
+          "what": "finding list Microsoft Windows 11 25H2 (user)",
+          "pattern": "finding_list_msft_security_baseline_windows_11_25h2_user.csv",
+          "required": false
+        },
+        {
+          "what": "finding list BSI SiSyPHuS Windows 10 nd machine",
+          "pattern": "finding_list_bsi_sisyphus_windows_10_nd_machine.csv",
+          "required": false
+        },
+        {
+          "what": "finding list BSI SiSyPHuS Windows 10 ne machine",
+          "pattern": "finding_list_bsi_sisyphus_windows_10_ne_machine.csv",
+          "required": false
+        },
+        {
+          "what": "finding list BSI SiSyPHuS Windows 10 hd machine",
+          "pattern": "finding_list_bsi_sisyphus_windows_10_hd_machine.csv",
+          "required": false
+        },
+        {
+          "what": "finding list BSI SiSyPHuS Windows 10 nd user",
+          "pattern": "finding_list_bsi_sisyphus_windows_10_nd_user.csv",
+          "required": false
+        },
+        {
+          "what": "finding list BSI SiSyPHuS Windows 10 hd user",
+          "pattern": "finding_list_bsi_sisyphus_windows_10_hd_user.csv",
+          "required": false
+        },
+        {
+          "what": "license",
+          "pattern": "LICENSE",
+          "required": false
+        }
+      ],
+      "note": "names for tools/extract_baseline_sct.py --titles and cross-check of the values; COMMIT holds the commit the lists come from"
+    },
+    {
+      "id": "legal",
+      "baseline": "license texts and answers R1 to R5",
+      "version": "",
+      "kind": "legal",
+      "folder": "legal",
+      "files": [
+        {
+          "what": "documents of the legal review",
+          "pattern": "*",
+          "required": false
+        }
+      ],
+      "note": ""
+    }
+  ]
+}

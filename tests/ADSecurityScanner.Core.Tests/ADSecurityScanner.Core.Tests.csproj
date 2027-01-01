@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- the seed and evidence files are copied next to the tests: no test walks up the directory tree to find them -->
+    <None Include="..\..\data\*.json" Link="data\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- seed templates of the tests: dates are written relative to the moment of the test (see TestData.MaterializeSeed) -->
+    <None Include="TestSeeds\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- the catalogs of the local baseline scanner: the explanations of gpo-baseline-docs.json serve them as well -->
+    <None Include="..\..\src\ADSecurityScanner.Baseline.Core\Resources\baseline-*.json" Link="catalogs\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ADSecurityScanner.Core\ADSecurityScanner.Core.csproj" />
+  </ItemGroup>
+
+</Project>

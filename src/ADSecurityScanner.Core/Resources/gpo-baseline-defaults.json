@@ -1,0 +1,74 @@
+{
+ "version": 1,
+ "description": "Windows defaults that already meet a baseline recommendation. A setting that no GPO configures is shown as 'Default OK' instead of 'Not configured' when its default value is listed here and satisfies the recommendation. Key = registry|registry key|value name (lower case). Only defaults that are the same on Windows Server 2016 and later and on Windows 10/11 belong here.",
+ "entries": {
+  "registry|system\\currentcontrolset\\control\\lsa|nolmhash": {
+   "value": 1,
+   "note": "The LM hash is not stored by default since Windows Vista and Windows Server 2008."
+  },
+  "registry|system\\currentcontrolset\\control\\lsa|restrictanonymoussam": {
+   "value": 1,
+   "note": "Anonymous enumeration of SAM accounts is refused by default on current Windows versions."
+  },
+  "registry|system\\currentcontrolset\\control\\lsa|everyoneincludesanonymous": {
+   "value": 0,
+   "note": "Everyone does not include anonymous users by default since Windows Server 2003."
+  },
+  "registry|system\\currentcontrolset\\control\\lsa|forceguest": {
+   "value": 0,
+   "note": "Domain-joined computers use the classic model (local users authenticate as themselves) by default."
+  },
+  "registry|system\\currentcontrolset\\control\\lsa|limitblankpassworduse": {
+   "value": 1,
+   "note": "Blank passwords of local accounts are limited to console logon by default."
+  },
+  "registry|system\\currentcontrolset\\control\\lsa|crashonauditfail": {
+   "value": 0,
+   "note": "The computer does not stop when it cannot write audit events by default."
+  },
+  "registry|system\\currentcontrolset\\control\\securityproviders\\wdigest|uselogoncredential": {
+   "value": 0,
+   "note": "Clear-text credentials are not kept in memory by default since Windows 8.1 and Windows Server 2012 R2 (and older systems with KB2871997)."
+  },
+  "registry|system\\currentcontrolset\\services\\netlogon\\parameters|requiresignorseal": {
+   "value": 1,
+   "note": "The secure channel must be signed or encrypted by default."
+  },
+  "registry|system\\currentcontrolset\\services\\netlogon\\parameters|sealsecurechannel": {
+   "value": 1,
+   "note": "The secure channel is encrypted when possible by default."
+  },
+  "registry|system\\currentcontrolset\\services\\netlogon\\parameters|signsecurechannel": {
+   "value": 1,
+   "note": "The secure channel is signed when possible by default."
+  },
+  "registry|system\\currentcontrolset\\services\\netlogon\\parameters|requirestrongkey": {
+   "value": 1,
+   "note": "A strong (128-bit) session key is required by default since Windows Vista and Windows Server 2008."
+  },
+  "registry|system\\currentcontrolset\\services\\netlogon\\parameters|disablepasswordchange": {
+   "value": 0,
+   "note": "Machine account passwords are changed regularly by default."
+  },
+  "registry|system\\currentcontrolset\\services\\lanmanserver\\parameters|restrictnullsessaccess": {
+   "value": 1,
+   "note": "Anonymous access to named pipes and shares is restricted by default."
+  },
+  "registry|system\\currentcontrolset\\services\\lanmanserver\\parameters|autodisconnect": {
+   "value": 15,
+   "note": "Idle SMB sessions are disconnected after 15 minutes by default."
+  },
+  "registry|system\\currentcontrolset\\services\\lanmanworkstation\\parameters|enableplaintextpassword": {
+   "value": 0,
+   "note": "The SMB client does not send clear-text passwords by default."
+  },
+  "registry|software\\microsoft\\windows\\currentversion\\policies\\system|enablelua": {
+   "value": 1,
+   "note": "User Account Control is on by default."
+  },
+  "registry|software\\microsoft\\windows\\currentversion\\policies\\system|localaccounttokenfilterpolicy": {
+   "value": 0,
+   "note": "Network logons of local accounts get a filtered token by default."
+  }
+ }
+}

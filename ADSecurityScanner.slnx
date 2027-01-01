@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ADSecurityScanner.Baseline.Core/ADSecurityScanner.Baseline.Core.csproj" />
+    <Project Path="src/ADSecurityScanner.Baseline/ADSecurityScanner.Baseline.csproj" />
+    <Project Path="src/ADSecurityScanner.Baseline.Legacy/ADSecurityScanner.Baseline.Legacy.csproj" />
+    <Project Path="src/ADSecurityScanner.Core/ADSecurityScanner.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ADSecurityScanner.Baseline.Core.Tests/ADSecurityScanner.Baseline.Core.Tests.csproj" />
+    <Project Path="tests/ADSecurityScanner.Core.Tests/ADSecurityScanner.Core.Tests.csproj" />
+    <Project Path="tests/ADSecurityScanner.Schema.Tests/ADSecurityScanner.Schema.Tests.csproj" />
+  </Folder>
+</Solution>

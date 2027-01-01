@@ -1,0 +1,512 @@
+{
+ "audit": {},
+ "elevated": true,
+ "eventAudit": {
+  "AuditAccountLogon": 3,
+  "AuditAccountManage": 3,
+  "AuditDSAccess": 0,
+  "AuditLogonEvents": 3,
+  "AuditObjectAccess": 0,
+  "AuditPolicyChange": 1,
+  "AuditPrivilegeUse": 2,
+  "AuditProcessTracking": 0,
+  "AuditSystemEvents": 1
+ },
+ "os": {
+  "build": 2600,
+  "domain": "corp.example.com",
+  "domainJoined": true,
+  "edition": "Professional",
+  "hostname": "SIM-WSXP",
+  "productType": "WinNT",
+  "ubr": 5512
+ },
+ "policy": {
+  "layers": [
+   {
+    "eventAudit": {
+     "AuditAccountLogon": 3,
+     "AuditDSAccess": 0,
+     "AuditObjectAccess": 0,
+     "AuditPrivilegeUse": 2,
+     "AuditProcessTracking": 0
+    },
+    "id": "{4F7C2A90-3B1E-4A6D-8C55-9E0D1F2A3B04}",
+    "kind": "gpo",
+    "link": "OU=Workstations,DC=corp,DC=example,DC=com",
+    "name": "CIS Workstation Hardening",
+    "privilegeRights": {
+     "SeBatchLogonRight": [],
+     "SeCreatePagefilePrivilege": [
+      "S-1-5-32-544"
+     ],
+     "SeCreateTokenPrivilege": [],
+     "SeDebugPrivilege": [
+      "S-1-5-32-544"
+     ],
+     "SeDenyInteractiveLogonRight": [
+      "S-1-5-32-546",
+      "Support_388945a0"
+     ],
+     "SeDenyNetworkLogonRight": [
+      "Support_388945a0",
+      "S-1-5-32-546"
+     ],
+     "SeDenyRemoteInteractiveLogonRight": [],
+     "SeEnableDelegationPrivilege": [],
+     "SeImpersonatePrivilege": [
+      "S-1-5-32-544",
+      "S-1-5-6",
+      "S-1-5-19",
+      "S-1-5-20"
+     ],
+     "SeIncreaseBasePriorityPrivilege": [
+      "S-1-5-32-544"
+     ],
+     "SeInteractiveLogonRight": [
+      "S-1-5-32-544",
+      "S-1-5-32-545"
+     ],
+     "SeLockMemoryPrivilege": [],
+     "SeMachineAccountPrivilege": [],
+     "SeManageVolumePrivilege": [
+      "S-1-5-32-544"
+     ],
+     "SeNetworkLogonRight": [
+      "S-1-5-32-545",
+      "S-1-5-32-544",
+      "S-1-5-32-546"
+     ],
+     "SeRemoteInteractiveLogonRight": [],
+     "SeSecurityPrivilege": [
+      "S-1-5-32-544"
+     ],
+     "SeServiceLogonRight": [
+      "S-1-5-32-546"
+     ],
+     "SeSystemEnvironmentPrivilege": [
+      "S-1-5-32-544"
+     ],
+     "SeSystemProfilePrivilege": [
+      "S-1-5-32-544",
+      "S-1-5-32-546"
+     ],
+     "SeTakeOwnershipPrivilege": [
+      "S-1-5-32-544",
+      "S-1-5-32-546"
+     ]
+    },
+    "registry": {
+     "software\\microsoft\\windows nt\\currentversion\\winlogon|ForceUnlockLogon": 2,
+     "software\\microsoft\\windows nt\\currentversion\\winlogon|ScreenSaverGracePeriod": 0,
+     "software\\microsoft\\windows nt\\currentversion\\winlogon|cachedlogonscount": 2,
+     "software\\microsoft\\windows nt\\currentversion\\winlogon|passwordexpirywarning": 14,
+     "software\\microsoft\\windows nt\\currentversion\\winlogon|scremoveoption": 1,
+     "software\\microsoft\\windows\\currentversion\\policies\\system|LegalNoticeCaption": "x",
+     "software\\policies\\microsoft\\cryptography|ForceKeyProtection": 1,
+     "software\\policies\\microsoft\\messenger\\client|PreventRun": 1,
+     "software\\policies\\microsoft\\windows nt\\rpc|EnableAuthEpResolution": 1,
+     "software\\policies\\microsoft\\windows nt\\terminal services|DisablePasswordSaving": 1,
+     "software\\policies\\microsoft\\windows nt\\terminal services|fAllowToGetHelp": 0,
+     "software\\policies\\microsoft\\windows nt\\terminal services|fAllowUnsolicited": 0,
+     "software\\policies\\microsoft\\windows\\group policy\\{35378eac-683f-11d2-a89a-00c04fbbcfa2}|NoBackgroundPolicy": 0,
+     "software\\policies\\microsoft\\windows\\installer|AlwaysInstallElevated": 1,
+     "software\\policies\\microsoft\\windows\\windowsupdate\\au|NoAUAsDefaultShutdownOption": 0,
+     "software\\policies\\microsoft\\windows\\windowsupdate\\au|NoAUShutdownOption": 0,
+     "software\\policies\\microsoft\\windows\\windowsupdate\\au|NoAutoRebootWithLoggedOnUsers": 0,
+     "software\\policies\\microsoft\\windows\\windowsupdate\\au|RescheduleWaitTimeEnabled": 2,
+     "software\\policies\\microsoft\\windowsfirewall\\domainprofile\\globallyopenports|AllowUserPrefMerge": 0,
+     "software\\policies\\microsoft\\windowsfirewall\\domainprofile\\remoteadminsettings|Enabled": 0,
+     "software\\policies\\microsoft\\windowsfirewall\\domainprofile\\services\\fileandprint|Enabled": 0,
+     "software\\policies\\microsoft\\windowsfirewall\\domainprofile\\services\\remotedesktop|Enabled": 0,
+     "software\\policies\\microsoft\\windowsfirewall\\domainprofile|EnableFirewall": 2,
+     "software\\policies\\microsoft\\windowsfirewall\\standardprofile\\globallyopenports|AllowUserPrefMerge": 0,
+     "software\\policies\\microsoft\\windowsfirewall\\standardprofile\\icmpsettings|AllowOutboundParameterProblem": 0,
+     "software\\policies\\microsoft\\windowsfirewall\\standardprofile\\services\\fileandprint|Enabled": 0,
+     "software\\policies\\microsoft\\windowsfirewall\\standardprofile\\services\\remotedesktop|Enabled": 1,
+     "software\\policies\\microsoft\\windowsfirewall\\standardprofile\\services\\upnpframework|Enabled": 0,
+     "software\\policies\\microsoft\\windowsfirewall\\standardprofile|DisableUnicastResponsesToMulticastBroadcast": 1,
+     "software\\policies\\microsoft\\windowsfirewall\\standardprofile|EnableFirewall": 1,
+     "system\\currentcontrolset\\control\\lsa\\msv1_0|NTLMMinClientSec": 537395248,
+     "system\\currentcontrolset\\control\\lsa\\msv1_0|NTLMMinServerSec": 537395249,
+     "system\\currentcontrolset\\control\\lsa|DisableDomainCreds": 1,
+     "system\\currentcontrolset\\control\\lsa|ForceGuest": 1,
+     "system\\currentcontrolset\\control\\lsa|LmCompatibilityLevel": 5,
+     "system\\currentcontrolset\\control\\lsa|NoLMHash": 2,
+     "system\\currentcontrolset\\control\\lsa|RestrictAnonymous": 1,
+     "system\\currentcontrolset\\control\\session manager\\kernel|ObCaseInsensitive": 1,
+     "system\\currentcontrolset\\services\\eventlog\\Application|RestrictGuestAccess": 1,
+     "system\\currentcontrolset\\services\\eventlog\\Application|Retention": 0,
+     "system\\currentcontrolset\\services\\eventlog\\Security|MaxSize": 83886079,
+     "system\\currentcontrolset\\services\\eventlog\\Security|RestrictGuestAccess": 1,
+     "system\\currentcontrolset\\services\\eventlog\\Security|Retention": 0,
+     "system\\currentcontrolset\\services\\eventlog\\System|MaxSize": 16777215,
+     "system\\currentcontrolset\\services\\eventlog\\System|RestrictGuestAccess": 1,
+     "system\\currentcontrolset\\services\\eventlog\\System|Retention": 0,
+     "system\\currentcontrolset\\services\\eventlog\\security|WarningLevel": 90,
+     "system\\currentcontrolset\\services\\lanmanserver\\parameters|NullSessionShares": [
+      "comcfg",
+      "dfs$"
+     ],
+     "system\\currentcontrolset\\services\\lanmanserver\\parameters|autodisconnect": 15,
+     "system\\currentcontrolset\\services\\lanmanserver\\parameters|enablesecuritysignature": 2,
+     "system\\currentcontrolset\\services\\lanmanserver\\parameters|requiresecuritysignature": 1,
+     "system\\currentcontrolset\\services\\lanmanworkstation\\parameters|RequireSecuritySignature": 1,
+     "system\\currentcontrolset\\services\\ldap|LDAPClientIntegrity": 1,
+     "system\\currentcontrolset\\services\\netlogon\\parameters|disablepasswordchange": 1,
+     "system\\currentcontrolset\\services\\netlogon\\parameters|requiresignorseal": 1,
+     "system\\currentcontrolset\\services\\netlogon\\parameters|requirestrongkey": 1,
+     "system\\currentcontrolset\\services\\netlogon\\parameters|sealsecurechannel": 1,
+     "system\\currentcontrolset\\services\\schedule|Start": 5,
+     "system\\currentcontrolset\\services\\ssdpsrv|Start": 4
+    },
+    "systemAccess": {
+     "EnableAdminAccount": "0",
+     "MinimumPasswordLength": "14",
+     "PasswordComplexity": "1"
+    }
+   },
+   {
+    "eventAudit": {
+     "AuditAccountManage": 3,
+     "AuditPolicyChange": 1,
+     "AuditSystemEvents": 1
+    },
+    "id": "{1B9D4E62-7A3C-4D58-8F20-C5E6A1B7D302}",
+    "kind": "gpo",
+    "link": "DC=corp,DC=example,DC=com",
+    "name": "Corporate Security Baseline",
+    "privilegeRights": {
+     "SeAssignPrimaryTokenPrivilege": [
+      "S-1-5-19",
+      "S-1-5-20"
+     ],
+     "SeDenyBatchLogonRight": [
+      "S-1-5-32-546",
+      "Support_388945a0",
+      "S-1-5-32-546"
+     ],
+     "SeDenyServiceLogonRight": [],
+     "SeIncreaseQuotaPrivilege": [
+      "S-1-5-32-544",
+      "S-1-5-19",
+      "S-1-5-20"
+     ],
+     "SeLoadDriverPrivilege": [
+      "S-1-5-32-544",
+      "S-1-5-32-546"
+     ],
+     "SeTcbPrivilege": []
+    },
+    "registry": {
+     "software\\microsoft\\driver signing|Policy": 1,
+     "software\\microsoft\\windows nt\\currentversion\\winlogon|cachedlogonscount": 3,
+     "software\\microsoft\\windows\\currentversion\\policies\\explorer|NoPublishingWizard": 1,
+     "software\\microsoft\\windows\\currentversion\\policies\\system|DisableCAD": 0,
+     "software\\policies\\microsoft\\messenger\\client|PreventRun": 2,
+     "software\\policies\\microsoft\\windows nt\\printers|DisableWebPnPDownload": 1,
+     "software\\policies\\microsoft\\windows nt\\terminal services|MinEncryptionLevel": 3,
+     "software\\policies\\microsoft\\windows nt\\terminal services|fDisableCdm": 1,
+     "software\\policies\\microsoft\\windows nt\\terminal services|fPromptForPassword": 1,
+     "software\\policies\\microsoft\\windows\\driversearching|DontSearchWindowsUpdate": 1,
+     "software\\policies\\microsoft\\windowsfirewall\\domainprofile\\authorizedapplications|AllowUserPrefMerge": 0,
+     "software\\policies\\microsoft\\windowsfirewall\\domainprofile\\icmpsettings|AllowInboundRouterRequest": 0,
+     "software\\policies\\microsoft\\windowsfirewall\\domainprofile\\remoteadminsettings|Enabled": 1,
+     "software\\policies\\microsoft\\windowsfirewall\\domainprofile\\services\\upnpframework|Enabled": 1,
+     "software\\policies\\microsoft\\windowsfirewall\\standardprofile\\icmpsettings|AllowOutboundParameterProblem": 1,
+     "system\\currentcontrolset\\control\\lsa|RestrictAnonymousSAM": 2,
+     "system\\currentcontrolset\\control\\print\\providers\\lanman print services\\servers|AddPrinterDrivers": 1,
+     "system\\currentcontrolset\\control\\session manager\\memory management|ClearPageFileAtShutdown": 0,
+     "system\\currentcontrolset\\control\\session manager|ProtectionMode": 1,
+     "system\\currentcontrolset\\control\\session manager|SafeDllSearchMode": 1,
+     "system\\currentcontrolset\\services\\ldap|LDAPClientIntegrity": 2,
+     "system\\currentcontrolset\\services\\remoteaccess|Start": 5
+    },
+    "systemAccess": {
+     "ClearTextPassword": "0",
+     "EnableGuestAccount": "0",
+     "MaximumPasswordAge": "61"
+    }
+   },
+   {
+    "eventAudit": {
+     "AuditLogonEvents": 3
+    },
+    "kind": "local",
+    "name": "Local Group Policy",
+    "privilegeRights": {
+     "SeCreateGlobalPrivilege": [],
+     "SeCreatePermanentPrivilege": [],
+     "SeProfileSingleProcessPrivilege": [],
+     "SeShutdownPrivilege": [
+      "S-1-5-32-544",
+      "S-1-5-32-545"
+     ]
+    },
+    "registry": {
+     "software\\microsoft\\windows\\currentversion\\policies\\explorer|NoDriveTypeAutoRun": 255,
+     "software\\microsoft\\windows\\currentversion\\policies\\explorer|NoWebServices": 2,
+     "system\\currentcontrolset\\control\\lsa|nodefaultadminowner": 2,
+     "system\\currentcontrolset\\services\\browser|Start": 4,
+     "system\\currentcontrolset\\services\\eventlog\\Application|MaxSize": 16777216,
+     "system\\currentcontrolset\\services\\netlogon\\parameters|MaximumPasswordAge": 1,
+     "system\\currentcontrolset\\services\\netlogon\\parameters|signsecurechannel": 1,
+     "system\\currentcontrolset\\services\\tcpip\\parameters|DisableIPSourceRouting": 2
+    },
+    "systemAccess": {
+     "LockoutBadCount": "1",
+     "MinimumPasswordAge": "1"
+    }
+   }
+  ],
+  "localSecurityPolicy": {
+   "privilegeRights": {
+    "SeBackupPrivilege": [],
+    "SeRemoteShutdownPrivilege": [
+     "S-1-5-32-544"
+    ],
+    "SeSystemtimePrivilege": [
+     "S-1-5-32-544"
+    ]
+   },
+   "systemAccess": {
+    "LockoutDuration": "15",
+    "ResetLockoutCount": "15"
+   }
+  },
+  "userLayers": {
+   "S-1-5-21-1111111111-2222222222-3333333333-1001": [
+    {
+     "id": "{4F7C2A90-3B1E-4A6D-8C55-9E0D1F2A3B04}",
+     "kind": "gpo",
+     "link": "OU=Workstations,DC=corp,DC=example,DC=com",
+     "name": "CIS Workstation Hardening (user)",
+     "registry": {
+      "software\\microsoft\\windows\\currentversion\\policies\\attachments|HideZoneInfoOnProperties": 1,
+      "software\\microsoft\\windows\\currentversion\\policies\\attachments|SaveZoneInformation": 2,
+      "software\\microsoft\\windows\\currentversion\\policies\\attachments|ScanWithAntiVirus": 3,
+      "software\\policies\\microsoft\\windows\\control panel\\desktop|SCRNSAVE.EXE": "scrnsave.scrx",
+      "software\\policies\\microsoft\\windows\\control panel\\desktop|ScreenSaveTimeOut": 900,
+      "software\\policies\\microsoft\\windows\\control panel\\desktop|ScreenSaverIsSecure": "1"
+     }
+    }
+   ]
+  }
+ },
+ "privilegeRights": {
+  "SeAssignPrimaryTokenPrivilege": [
+   "S-1-5-19",
+   "S-1-5-20"
+  ],
+  "SeBackupPrivilege": [],
+  "SeBatchLogonRight": [],
+  "SeCreateGlobalPrivilege": [],
+  "SeCreatePagefilePrivilege": [
+   "S-1-5-32-544"
+  ],
+  "SeCreatePermanentPrivilege": [],
+  "SeCreateTokenPrivilege": [],
+  "SeDebugPrivilege": [
+   "S-1-5-32-544"
+  ],
+  "SeDenyBatchLogonRight": [
+   "S-1-5-32-546",
+   "Support_388945a0",
+   "S-1-5-32-546"
+  ],
+  "SeDenyInteractiveLogonRight": [
+   "S-1-5-32-546",
+   "Support_388945a0"
+  ],
+  "SeDenyNetworkLogonRight": [
+   "Support_388945a0",
+   "S-1-5-32-546"
+  ],
+  "SeDenyRemoteInteractiveLogonRight": [],
+  "SeDenyServiceLogonRight": [],
+  "SeEnableDelegationPrivilege": [],
+  "SeImpersonatePrivilege": [
+   "S-1-5-32-544",
+   "S-1-5-6",
+   "S-1-5-19",
+   "S-1-5-20"
+  ],
+  "SeIncreaseBasePriorityPrivilege": [
+   "S-1-5-32-544"
+  ],
+  "SeIncreaseQuotaPrivilege": [
+   "S-1-5-32-544",
+   "S-1-5-19",
+   "S-1-5-20"
+  ],
+  "SeInteractiveLogonRight": [
+   "S-1-5-32-544",
+   "S-1-5-32-545"
+  ],
+  "SeLoadDriverPrivilege": [
+   "S-1-5-32-544",
+   "S-1-5-32-546"
+  ],
+  "SeLockMemoryPrivilege": [],
+  "SeMachineAccountPrivilege": [],
+  "SeManageVolumePrivilege": [
+   "S-1-5-32-544"
+  ],
+  "SeNetworkLogonRight": [
+   "S-1-5-32-545",
+   "S-1-5-32-544",
+   "S-1-5-32-546"
+  ],
+  "SeProfileSingleProcessPrivilege": [],
+  "SeRemoteInteractiveLogonRight": [],
+  "SeRemoteShutdownPrivilege": [
+   "S-1-5-32-544"
+  ],
+  "SeSecurityPrivilege": [
+   "S-1-5-32-544"
+  ],
+  "SeServiceLogonRight": [
+   "S-1-5-32-546"
+  ],
+  "SeShutdownPrivilege": [
+   "S-1-5-32-544",
+   "S-1-5-32-545"
+  ],
+  "SeSystemEnvironmentPrivilege": [
+   "S-1-5-32-544"
+  ],
+  "SeSystemProfilePrivilege": [
+   "S-1-5-32-544"
+  ],
+  "SeSystemtimePrivilege": [
+   "S-1-5-32-544"
+  ],
+  "SeTakeOwnershipPrivilege": [
+   "S-1-5-32-544",
+   "S-1-5-32-546"
+  ],
+  "SeTcbPrivilege": []
+ },
+ "registry": {
+  "software\\microsoft\\driver signing|Policy": 1,
+  "software\\microsoft\\windows nt\\currentversion\\winlogon|ForceUnlockLogon": 2,
+  "software\\microsoft\\windows nt\\currentversion\\winlogon|ScreenSaverGracePeriod": 0,
+  "software\\microsoft\\windows nt\\currentversion\\winlogon|cachedlogonscount": 2,
+  "software\\microsoft\\windows nt\\currentversion\\winlogon|passwordexpirywarning": 14,
+  "software\\microsoft\\windows nt\\currentversion\\winlogon|scremoveoption": 1,
+  "software\\microsoft\\windows\\currentversion\\policies\\explorer|NoDriveTypeAutoRun": 255,
+  "software\\microsoft\\windows\\currentversion\\policies\\explorer|NoPublishingWizard": 1,
+  "software\\microsoft\\windows\\currentversion\\policies\\explorer|NoWebServices": 2,
+  "software\\microsoft\\windows\\currentversion\\policies\\system|DisableCAD": 0,
+  "software\\microsoft\\windows\\currentversion\\policies\\system|DontDisplayLastUserName": 1,
+  "software\\microsoft\\windows\\currentversion\\policies\\system|LegalNoticeCaption": "x",
+  "software\\microsoft\\windows\\currentversion\\policies\\system|LegalNoticeText": "x",
+  "software\\policies\\microsoft\\cryptography|ForceKeyProtection": 1,
+  "software\\policies\\microsoft\\messenger\\client|CEIP": 2,
+  "software\\policies\\microsoft\\messenger\\client|PreventRun": 1,
+  "software\\policies\\microsoft\\pchealth\\errorreporting|ShowUI": 0,
+  "software\\policies\\microsoft\\searchcompanion|DisableContentFileUpdates": 1,
+  "software\\policies\\microsoft\\windows nt\\printers|DisableWebPnPDownload": 1,
+  "software\\policies\\microsoft\\windows nt\\rpc|EnableAuthEpResolution": 1,
+  "software\\policies\\microsoft\\windows nt\\terminal services|DisablePasswordSaving": 1,
+  "software\\policies\\microsoft\\windows nt\\terminal services|MinEncryptionLevel": 3,
+  "software\\policies\\microsoft\\windows nt\\terminal services|fAllowToGetHelp": 0,
+  "software\\policies\\microsoft\\windows nt\\terminal services|fAllowUnsolicited": 0,
+  "software\\policies\\microsoft\\windows nt\\terminal services|fDisableCdm": 1,
+  "software\\policies\\microsoft\\windows nt\\terminal services|fPromptForPassword": 1,
+  "software\\policies\\microsoft\\windows\\driversearching|DontSearchWindowsUpdate": 1,
+  "software\\policies\\microsoft\\windows\\group policy\\{35378eac-683f-11d2-a89a-00c04fbbcfa2}|NoBackgroundPolicy": 0,
+  "software\\policies\\microsoft\\windows\\installer|AlwaysInstallElevated": 1,
+  "software\\policies\\microsoft\\windows\\windowsupdate\\au|NoAUAsDefaultShutdownOption": 0,
+  "software\\policies\\microsoft\\windows\\windowsupdate\\au|NoAUShutdownOption": 0,
+  "software\\policies\\microsoft\\windows\\windowsupdate\\au|NoAutoRebootWithLoggedOnUsers": 0,
+  "software\\policies\\microsoft\\windows\\windowsupdate\\au|RescheduleWaitTimeEnabled": 2,
+  "software\\policies\\microsoft\\windowsfirewall\\domainprofile\\authorizedapplications|AllowUserPrefMerge": 0,
+  "software\\policies\\microsoft\\windowsfirewall\\domainprofile\\globallyopenports|AllowUserPrefMerge": 0,
+  "software\\policies\\microsoft\\windowsfirewall\\domainprofile\\icmpsettings|AllowInboundRouterRequest": 0,
+  "software\\policies\\microsoft\\windowsfirewall\\domainprofile\\remoteadminsettings|Enabled": 0,
+  "software\\policies\\microsoft\\windowsfirewall\\domainprofile\\services\\fileandprint|Enabled": 0,
+  "software\\policies\\microsoft\\windowsfirewall\\domainprofile\\services\\remotedesktop|Enabled": 0,
+  "software\\policies\\microsoft\\windowsfirewall\\domainprofile\\services\\upnpframework|Enabled": 1,
+  "software\\policies\\microsoft\\windowsfirewall\\domainprofile|DisableUnicastResponsesToMulticastBroadcast": 1,
+  "software\\policies\\microsoft\\windowsfirewall\\domainprofile|EnableFirewall": 2,
+  "software\\policies\\microsoft\\windowsfirewall\\standardprofile\\globallyopenports|AllowUserPrefMerge": 0,
+  "software\\policies\\microsoft\\windowsfirewall\\standardprofile\\icmpsettings|AllowOutboundParameterProblem": 0,
+  "software\\policies\\microsoft\\windowsfirewall\\standardprofile\\services\\fileandprint|Enabled": 0,
+  "software\\policies\\microsoft\\windowsfirewall\\standardprofile\\services\\remotedesktop|Enabled": 1,
+  "software\\policies\\microsoft\\windowsfirewall\\standardprofile\\services\\upnpframework|Enabled": 0,
+  "software\\policies\\microsoft\\windowsfirewall\\standardprofile|DisableUnicastResponsesToMulticastBroadcast": 1,
+  "software\\policies\\microsoft\\windowsfirewall\\standardprofile|EnableFirewall": 1,
+  "system\\currentcontrolset\\control\\lsa\\msv1_0|NTLMMinClientSec": 537395248,
+  "system\\currentcontrolset\\control\\lsa\\msv1_0|NTLMMinServerSec": 537395249,
+  "system\\currentcontrolset\\control\\lsa|DisableDomainCreds": 1,
+  "system\\currentcontrolset\\control\\lsa|ForceGuest": 1,
+  "system\\currentcontrolset\\control\\lsa|LmCompatibilityLevel": 5,
+  "system\\currentcontrolset\\control\\lsa|NoLMHash": 2,
+  "system\\currentcontrolset\\control\\lsa|RestrictAnonymous": 1,
+  "system\\currentcontrolset\\control\\lsa|RestrictAnonymousSAM": 2,
+  "system\\currentcontrolset\\control\\lsa|crashonauditfail": 0,
+  "system\\currentcontrolset\\control\\lsa|nodefaultadminowner": 2,
+  "system\\currentcontrolset\\control\\print\\providers\\lanman print services\\servers|AddPrinterDrivers": 1,
+  "system\\currentcontrolset\\control\\session manager\\kernel|ObCaseInsensitive": 1,
+  "system\\currentcontrolset\\control\\session manager\\memory management|ClearPageFileAtShutdown": 0,
+  "system\\currentcontrolset\\control\\session manager|ProtectionMode": 1,
+  "system\\currentcontrolset\\control\\session manager|SafeDllSearchMode": 1,
+  "system\\currentcontrolset\\services\\browser|Start": 4,
+  "system\\currentcontrolset\\services\\eventlog\\Application|MaxSize": 16777216,
+  "system\\currentcontrolset\\services\\eventlog\\Application|RestrictGuestAccess": 1,
+  "system\\currentcontrolset\\services\\eventlog\\Application|Retention": 0,
+  "system\\currentcontrolset\\services\\eventlog\\Security|MaxSize": 83886079,
+  "system\\currentcontrolset\\services\\eventlog\\Security|RestrictGuestAccess": 1,
+  "system\\currentcontrolset\\services\\eventlog\\Security|Retention": 0,
+  "system\\currentcontrolset\\services\\eventlog\\System|MaxSize": 16777216,
+  "system\\currentcontrolset\\services\\eventlog\\System|RestrictGuestAccess": 1,
+  "system\\currentcontrolset\\services\\eventlog\\System|Retention": 0,
+  "system\\currentcontrolset\\services\\eventlog\\security|WarningLevel": 90,
+  "system\\currentcontrolset\\services\\lanmanserver\\parameters|NullSessionShares": [
+   "comcfg",
+   "dfs$"
+  ],
+  "system\\currentcontrolset\\services\\lanmanserver\\parameters|autodisconnect": 15,
+  "system\\currentcontrolset\\services\\lanmanserver\\parameters|enablesecuritysignature": 2,
+  "system\\currentcontrolset\\services\\lanmanserver\\parameters|requiresecuritysignature": 1,
+  "system\\currentcontrolset\\services\\lanmanworkstation\\parameters|EnablePlainTextPassword": 0,
+  "system\\currentcontrolset\\services\\lanmanworkstation\\parameters|EnableSecuritySignature": 1,
+  "system\\currentcontrolset\\services\\lanmanworkstation\\parameters|RequireSecuritySignature": 1,
+  "system\\currentcontrolset\\services\\ldap|LDAPClientIntegrity": 1,
+  "system\\currentcontrolset\\services\\netlogon\\parameters|MaximumPasswordAge": 1,
+  "system\\currentcontrolset\\services\\netlogon\\parameters|disablepasswordchange": 0,
+  "system\\currentcontrolset\\services\\netlogon\\parameters|requiresignorseal": 1,
+  "system\\currentcontrolset\\services\\netlogon\\parameters|requirestrongkey": 1,
+  "system\\currentcontrolset\\services\\netlogon\\parameters|sealsecurechannel": 1,
+  "system\\currentcontrolset\\services\\netlogon\\parameters|signsecurechannel": 1,
+  "system\\currentcontrolset\\services\\remoteaccess|Start": 5,
+  "system\\currentcontrolset\\services\\schedule|Start": 4,
+  "system\\currentcontrolset\\services\\ssdpsrv|Start": 4,
+  "system\\currentcontrolset\\services\\tcpip\\parameters|DisableIPSourceRouting": 2
+ },
+ "services": [],
+ "systemAccess": {
+  "ClearTextPassword": "0",
+  "EnableAdminAccount": "0",
+  "EnableGuestAccount": "0",
+  "LockoutBadCount": "1",
+  "LockoutDuration": "15",
+  "MaximumPasswordAge": "61",
+  "MinimumPasswordAge": "1",
+  "MinimumPasswordLength": "14",
+  "PasswordComplexity": "1",
+  "ResetLockoutCount": "15"
+ },
+ "userRegistry": {
+  "S-1-5-21-1111111111-2222222222-3333333333-1001": {
+   "software\\microsoft\\windows\\currentversion\\policies\\attachments|HideZoneInfoOnProperties": 1,
+   "software\\microsoft\\windows\\currentversion\\policies\\attachments|SaveZoneInformation": 2,
+   "software\\microsoft\\windows\\currentversion\\policies\\attachments|ScanWithAntiVirus": 3,
+   "software\\policies\\microsoft\\windows\\control panel\\desktop|SCRNSAVE.EXE": "scrnsave.scrx",
+   "software\\policies\\microsoft\\windows\\control panel\\desktop|ScreenSaveTimeOut": 900,
+   "software\\policies\\microsoft\\windows\\control panel\\desktop|ScreenSaverIsSecure": "1",
+   "software\\policies\\microsoft\\windows\\system\\power|PromptPasswordOnResume": 1
+  }
+ }
+}

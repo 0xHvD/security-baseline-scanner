@@ -1,0 +1,12 @@
+<Project>
+
+  <!--
+    One place for the name and the version of the security-baseline-scanner, part of the Security Scanner. The version is written as vMAJOR.MINOR.PATCH to metadata.tool.version of every findings file
+    (see ToolInfo.Version); the documents show it on the cover and in the dashboard. Change it here and nowhere else.
+  -->
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <Product>Security Scanner</Product>
+  </PropertyGroup>
+
+</Project>

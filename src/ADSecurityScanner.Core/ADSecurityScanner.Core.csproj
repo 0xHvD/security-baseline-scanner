@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- the XML documentation is for the internal API; missing comments on public members would bury the real warnings -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\gpo-baseline.json" LogicalName="gpo-baseline.json" />
+    <EmbeddedResource Include="Resources\gpo-baseline-cis2022.json" LogicalName="gpo-baseline-cis2022.json" />
+    <EmbeddedResource Include="Resources\gpo-baseline-cis-win11.json" LogicalName="gpo-baseline-cis-win11.json" />
+    <EmbeddedResource Include="Resources\gpo-baseline-defaults.json" LogicalName="gpo-baseline-defaults.json" />
+    <EmbeddedResource Include="Resources\gpo-baseline-docs-de.json" LogicalName="gpo-baseline-docs-de.json" />
+    <EmbeddedResource Include="Resources\gpo-baseline-docs.json" LogicalName="gpo-baseline-docs.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- the style sheets, scripts, fonts and the logo of the report and the dashboard -->
+    <EmbeddedResource Include="Rendering\Assets\*" LogicalName="assets/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ADSecurityScanner.Core.Tests" />
+    <!-- the baseline scanner reads the cached policy files of a computer with the parsers that read the GPO files in SYSVOL -->
+    <InternalsVisibleTo Include="ADSecurityScanner.Baseline.Core" />
+  </ItemGroup>
+
+</Project>
