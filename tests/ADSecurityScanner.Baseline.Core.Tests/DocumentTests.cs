@@ -3,7 +3,7 @@ using Xunit;
 
 namespace ADSecurityScanner.Baseline.Core.Tests;
 
-/// <summary>The report, the technical appendix and the dashboard that a run writes next to its findings file.</summary>
+/// <summary>The dashboard that a run writes next to its findings file.</summary>
 public class DocumentTests : IDisposable
 {
     private readonly string _folder = Path.Combine(Path.GetTempPath(), "baseline-documents-" + Guid.NewGuid().ToString("N"));

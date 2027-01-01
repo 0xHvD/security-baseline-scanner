@@ -1,5 +1,5 @@
 {
-  "description": "Shared cases of the two validators of the findings schema: the C# validator of the scanner tests (tests/ADSecurityScanner.Schema.Tests) and adsr_report/model/findings_schema.py of the renderer. The same file is docs/schema/examples/validator-cases.json in the scanner repository and tests/fixtures/format-4.0/validator-cases.json in the renderer repository, byte for byte. keywords: a small schema, a value, whether it is valid and the JSON paths of the violations. refused: a schema the validators must refuse (an unknown keyword, a reference outside the schema or one that leads nowhere). documents: an example file of this folder, edits (a JSON pointer and a new value, or remove), whether the result follows findings.schema.json and the paths of the violations. Read numbers with their text: 55.0 is not an integer.",
+  "description": "Cases of the validator of the findings schema, the C# validator of the scanner tests (tests/ADSecurityScanner.Schema.Tests) of both scanners. The file is the same in both repositories, byte for byte. keywords: a small schema, a value, whether it is valid and the JSON paths of the violations. refused: a schema the validators must refuse (an unknown keyword, a reference outside the schema or one that leads nowhere). documents: an example file of this folder, edits (a JSON pointer and a new value, or remove), whether the result follows findings.schema.json and the paths of the violations. Read numbers with their text: 55.0 is not an integer.",
   "keywords": [
     {
       "name": "type string accepts a string",
@@ -897,7 +897,7 @@
   "documents": [
     {
       "name": "the AD example follows the schema",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [],
       "valid": true,
       "paths": []
@@ -911,7 +911,7 @@
     },
     {
       "name": "warn is no display status",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/items/1/displayStatus",
@@ -925,7 +925,7 @@
     },
     {
       "name": "partial is no display status",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/items/6/displayStatus",
@@ -939,7 +939,7 @@
     },
     {
       "name": "an AD warning is not met",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/items/0/displayStatus",
@@ -953,7 +953,7 @@
     },
     {
       "name": "a partly assessed fail is not met",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/items/6/displayStatus",
@@ -967,7 +967,7 @@
     },
     {
       "name": "the assessment notReadable goes before the outcome",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/items/8/displayStatus",
@@ -981,7 +981,7 @@
     },
     {
       "name": "the assessment notPresent makes a check not applicable",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/items/15/displayStatus",
@@ -995,7 +995,7 @@
     },
     {
       "name": "the AD scanner writes no manual entries",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/items/1/status",
@@ -1014,7 +1014,7 @@
     },
     {
       "name": "an AD control names the safeguard and its title",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/items/1/controls/0",
@@ -1028,7 +1028,7 @@
     },
     {
       "name": "rating.counts has no warnings",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/rating/counts/warnings",
@@ -1042,7 +1042,7 @@
     },
     {
       "name": "rating.counts has no partial",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/rating/counts/partial",
@@ -1056,7 +1056,7 @@
     },
     {
       "name": "rating.counts needs manualReview",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/rating/counts/manualReview",
@@ -1070,7 +1070,7 @@
     },
     {
       "name": "an area has no status warning",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/areas/0/status",
@@ -1084,7 +1084,7 @@
     },
     {
       "name": "the score is at most 100",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/rating/score",
@@ -1098,7 +1098,7 @@
     },
     {
       "name": "the score may be null",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/rating/score",
@@ -1110,7 +1110,7 @@
     },
     {
       "name": "the action plan scores may be null",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/actionPlan/scoreNow",
@@ -1134,7 +1134,7 @@
     },
     {
       "name": "a score is a whole number",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/actionPlan/scoreNow",
@@ -1148,7 +1148,7 @@
     },
     {
       "name": "the kind of document is required",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/metadata/documentKind",
@@ -1162,7 +1162,7 @@
     },
     {
       "name": "the layout is 4.x",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/metadata/schemaVersion",
@@ -1176,7 +1176,7 @@
     },
     {
       "name": "a findings document holds checks only",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/items/1/kind",
@@ -1191,7 +1191,7 @@
     },
     {
       "name": "an area title is not empty",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/areas/0/title",
@@ -1205,7 +1205,7 @@
     },
     {
       "name": "a manual review item is closed",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/areas/0/manualReview",
@@ -1583,7 +1583,7 @@
     },
     {
       "name": "an AD package names no Group Policy object",
-      "base": "ad-advanced-en.json",
+      "base": "ad-en.json",
       "edits": [
         {
           "pointer": "/actionPlan/phases/0/packages/0/gpo",

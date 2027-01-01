@@ -48,7 +48,7 @@ public sealed record ApplicationReport(IApplicationDetector Application, Applica
 /// document (<c>metadata.documentKind</c> <c>baseline</c>): one computer against one baseline, one entry per setting (<c>items[].setting</c>), the areas
 /// of the baseline, the action plan by where a setting has to be changed (<see cref="BaselineActionPlan"/>), the hints on the implementation as
 /// <c>notes</c> and the data of this scanner in <c>scannerData</c>. Every entry has a display status: Compliant and DefaultCompliant are met, Deviates
-/// and NotConfigured are not met. The layouts before it (1.x) are described in docs/schema/findings-legacy.schema.json.
+/// and NotConfigured are not met.
 /// </summary>
 public sealed partial class BaselineJsonExporter
 {

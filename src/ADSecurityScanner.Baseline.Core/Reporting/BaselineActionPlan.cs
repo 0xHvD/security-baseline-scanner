@@ -12,7 +12,7 @@ public sealed record PlanSetting(string Id, string Status, string Severity, stri
 
 /// <summary>
 /// The action plan of a baseline run (<c>actionPlan</c> of format 4.0). The open settings (Deviates, NotConfigured) are grouped by where they have to be
-/// changed, as the report renderer grouped them up to layout 1.4: a Group Policy object that sets a wrong value, a Group Policy object that a local value
+/// changed: a Group Policy object that sets a wrong value, a Group Policy object that a local value
 /// overrides, the local policy, MDM, local settings without a policy, settings that nothing configures, settings whose source is not known, and, for a
 /// setting without an implementation, its area. Each kind of group is a phase, in this order; an empty phase is left out. Within a phase the packages
 /// are ordered by the weight of their settings (high 3, medium 2, low 1), their number and their title; within a package the settings by severity and
@@ -170,7 +170,7 @@ public static class BaselineActionPlan
                 }
                 else if (aNumber != bNumber)
                 {
-                    // as the renderer: a number (0, n) sorts before a text (1, s)
+                    // a number (0, n) sorts before a text (1, s)
                     c = aNumber ? -1 : 1;
                 }
                 else

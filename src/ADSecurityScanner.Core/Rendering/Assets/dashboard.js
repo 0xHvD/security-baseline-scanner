@@ -102,16 +102,16 @@
 
   // ------------------------------------------------------------ manual review: ratings of the auditor, stored in this browser
 
-  /* the stored values of a rating; "warn" is "partly met" (the value is kept as it was stored, so that older ratings stay readable) */
+  /* the stored values of a rating; "warn" is "partly met" */
   var REVIEW = ['open', 'pass', 'warn', 'fail', 'na'];
   var RV_CSS = { open: 'rv-open', pass: 'rv-pass', warn: 'rv-partial', fail: 'rv-fail', na: 'rv-na' };
   function rvLabel(s) { return { open: L.rvOpen, pass: L.rvPass, warn: L.rvPartial, fail: L.rvFail, na: L.rvNa }[s] || L.rvOpen; }
   function rvSq(s, small) { return sq(RV_CSS[s] || 'rv-open', small); }
   function rvOpen(s) { return s === 'fail' || s === 'warn'; }
-  /* the review items of the areas (stable ids such as PG03-MR-01); oldId: the id before format 4.0 (area-M1) under which older ratings are stored */
-  var reviewItems = D.manualReview.map(function (m) { return { id: m.id, area: m.area, index: m.index, title: m.title, text: m.text, oldId: m.area + '-M' + (m.index + 1) }; });
-  var reviewById = {}, reviewByOld = {};
-  reviewItems.forEach(function (m) { reviewById[m.id] = m; reviewByOld[m.oldId] = m; });
+  /* the review items of the areas (stable ids such as PG03-MR-01) */
+  var reviewItems = D.manualReview.map(function (m) { return { id: m.id, area: m.area, index: m.index, title: m.title, text: m.text }; });
+  var reviewById = {};
+  reviewItems.forEach(function (m) { reviewById[m.id] = m; });
   /* the entries the scanner could not check and that are to be checked by hand */
   var manualEntries = D.items.filter(function (f) { return f.status === 'manual'; });
   var hasManualView = reviewItems.length > 0 || manualEntries.length > 0;
@@ -120,7 +120,6 @@
   var storageOk = (function () { try { var k = storeKey + 'probe'; window.localStorage.setItem(k, '1'); window.localStorage.removeItem(k); return true; } catch (e) { return false; } })();
 
   function reviewKey(id) { return storeKey + 'review:' + id; }
-  function legacyKey(m) { return storeKey + 'manual:' + m.area + ':' + m.index; }
   function cleanReview(r) {
     r = r || {};
     return {
@@ -146,20 +145,15 @@
     });
   }
   function saveReview(id, r) {
-    var m = reviewById[id];
     r = cleanReview(r);
     if (r.status === 'open' && !r.comment) { delete reviews[id]; store.set(reviewKey(id), null); } else { reviews[id] = r; store.set(reviewKey(id), JSON.stringify(r)); }
-    // the rating is now stored under the stable id: the keys of the older dashboards would otherwise bring back an older value
-    if (m.oldId !== id) { store.set(reviewKey(m.oldId), null); }
-    store.set(legacyKey(m), null);   // the former tick box
     rebuildManual();
     updateBadges();
   }
   (function loadReviews() {
     reviewItems.forEach(function (m) {
-      // the stable id first, then the id of the older dashboards, then the former tick box; a stored value is read as it is
-      var raw = store.get(reviewKey(m.id)) || (m.oldId !== m.id ? store.get(reviewKey(m.oldId)) : null);
-      if (raw) { try { reviews[m.id] = cleanReview(JSON.parse(raw)); } catch (e) { /* ignore a broken entry */ } } else if (store.get(legacyKey(m)) === '1') { reviews[m.id] = cleanReview({ status: 'pass' }); }
+      var raw = store.get(reviewKey(m.id));
+      if (raw) { try { reviews[m.id] = cleanReview(JSON.parse(raw)); } catch (e) { /* ignore a broken entry */ } }
     });
     rebuildManual();
   })();
@@ -330,11 +324,11 @@
     (H.nav ? H.nav() : '') +
     navItem('plan', 'plan', L.navPlan, packages) +
     (hasManualView ? navItem('manual', 'manual', L.navManual, manualBadge()) : '') +
+    (H.navEnd ? H.navEnd() : '') +
     navItem('method', 'method', L.navMethod) +
     '</nav><div class="side-foot">' + esc(L.confidential) + ' · ' + esc(M.version) + '</div>';
 
   document.getElementById('app').innerHTML =
-    '<div class="spectrum"></div>' +
     '<div class="topbar"><button type="button" id="menu-btn" aria-controls="side" aria-expanded="false">☰ ' + esc(L.menu) + '</button><a class="t" href="#/overview" title="' + esc(L.navOverview) + '">' + esc(M.title) + '</a></div>' +
     '<div class="shell"><aside class="side" id="side">' + side + '</aside><main class="main" id="main" tabindex="-1"></main></div>' +
     '<div class="scrim" id="scrim"></div>' +
@@ -469,11 +463,11 @@
 
   function donut(index, grade, size) {
     var r = 40, c = 2 * Math.PI * r, share = (index == null ? 0 : index) / 100;
-    return '<svg viewBox="0 0 100 100" width="' + size + '" height="' + size + '" role="img" aria-label="' + esc(L.overallIndex + ': ' + (index == null ? '–' : index) + ' / 100, ' + L.grade + ' ' + grade) + '">' +
-      '<circle cx="50" cy="50" r="40" fill="none" stroke="#e8e6e1" stroke-width="9"/>' +
-      '<circle cx="50" cy="50" r="40" fill="none" stroke="#6e2dc8" stroke-width="9" stroke-dasharray="' + (c * share).toFixed(2) + ' ' + c.toFixed(2) + '" transform="rotate(-90 50 50)"/>' +
-      '<text x="50" y="52" text-anchor="middle" font-family="Arial" font-weight="700" font-size="21" fill="#1a1a1a">' + (index == null ? '–' : index) + '</text>' +
-      '<text x="50" y="66" text-anchor="middle" font-family="DM Mono, monospace" font-size="7" fill="#646463">/ 100 · ' + esc(grade) + '</text></svg>';
+    return '<svg class="donut" viewBox="0 0 100 100" width="' + size + '" height="' + size + '" role="img" aria-label="' + esc(L.overallIndex + ': ' + (index == null ? '–' : index) + ' / 100, ' + L.grade + ' ' + grade) + '">' +
+      '<circle class="ring" cx="50" cy="50" r="40" fill="none" stroke-width="11"/>' +
+      '<circle class="arc g-' + esc(grade) + '" cx="50" cy="50" r="40" fill="none" stroke-width="11" stroke-dasharray="' + (c * share).toFixed(2) + ' ' + c.toFixed(2) + '" transform="rotate(-90 50 50)"/>' +
+      '<text x="50" y="52" text-anchor="middle" font-family="Arial" font-weight="700" font-size="21" fill="#14302a">' + (index == null ? '–' : index) + '</text>' +
+      '<text x="50" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#4c6159">/ 100 · ' + esc(grade) + '</text></svg>';
   }
 
   function radar() {
@@ -484,20 +478,20 @@
     function poly(f) { var s = []; for (var i = 0; i < n; i++) { var p = pt(i, f(i)); s.push(p[0].toFixed(1) + ',' + p[1].toFixed(1)); } return s.join(' '); }
     var s = '<svg viewBox="0 0 ' + W + ' ' + H2 + '" role="img" aria-label="' + esc(L.indexPerArea) + '">';
     [0.25, 0.5, 0.75, 1].forEach(function (ring) {
-      s += '<polygon points="' + poly(function () { return ring; }) + '" fill="' + (ring === 1 ? '#f7f6f3' : 'none') + '" stroke="#e0deda" stroke-width="1"/>';
+      s += '<polygon points="' + poly(function () { return ring; }) + '" fill="' + (ring === 1 ? '#edf3ee' : 'none') + '" stroke="#d3e0d8" stroke-width="1"/>';
     });
-    for (var i = 0; i < n; i++) { var e = pt(i, 1); s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '" stroke="#e0deda" stroke-width="1"/>'; }
+    for (var i = 0; i < n; i++) { var e = pt(i, 1); s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '" stroke="#d3e0d8" stroke-width="1"/>'; }
     s += '<text class="axis-label" x="' + (cx + 5) + '" y="' + (cy - R * 0.5 + 12) + '">50</text>';
-    s += '<polygon points="' + poly(function (k) { return (D.areas[k].index || 0) / 100; }) + '" fill="#ece3f7" fill-opacity=".8" stroke="#6e2dc8" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<polygon points="' + poly(function (k) { return (D.areas[k].index || 0) / 100; }) + '" fill="#d6ebe0" fill-opacity=".8" stroke="#17694f" stroke-width="2" stroke-linejoin="round"/>';
     D.areas.forEach(function (a, k) {
       var p = pt(k, (a.index || 0) / 100), l = pt(k, 1.2);
       var anchor = Math.abs(l[0] - cx) < 10 ? 'middle' : l[0] < cx ? 'end' : 'start';
       var t = tip(a.code + ' · ' + a.title, L.index + ' ' + areaScore(a) + '   ' + counts(a));
       s += '<g class="hit" tabindex="0" role="link" data-go="area/' + esc(a.id) + '"' + t + ' aria-label="' + esc(a.title + ': ' + scoreText(a.index)) + '">' +
         '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="14" fill="transparent"/>' +
-        '<circle class="mark" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5" fill="#6e2dc8" stroke="#fff" stroke-width="2"/>' +
-        '<text x="' + l[0].toFixed(1) + '" y="' + l[1].toFixed(1) + '" text-anchor="' + anchor + '" font-size="13" font-weight="700" fill="#1a1a1a">' + esc(a.short) + '</text>' +
-        '<text x="' + l[0].toFixed(1) + '" y="' + (l[1] + 14).toFixed(1) + '" text-anchor="' + anchor + '" font-family="DM Mono, monospace" font-size="11" fill="#646463">' + esc(a.code) + ' · ' + scoreText(a.index) + '</text></g>';
+        '<circle class="mark" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5" fill="#17694f" stroke="#fff" stroke-width="2"/>' +
+        '<text x="' + l[0].toFixed(1) + '" y="' + l[1].toFixed(1) + '" text-anchor="' + anchor + '" font-size="13" font-weight="700" fill="#14302a">' + esc(a.short) + '</text>' +
+        '<text x="' + l[0].toFixed(1) + '" y="' + (l[1] + 14).toFixed(1) + '" text-anchor="' + anchor + '" font-family="Arial, sans-serif" font-size="11" fill="#4c6159">' + esc(a.code) + ' · ' + scoreText(a.index) + '</text></g>';
     });
     return s + '</svg>';
   }
@@ -544,9 +538,9 @@
       var y = i * rowH, w = (W - lx - 46) * d.n / max;
       s += '<g class="hit" tabindex="0" role="link" data-href="' + esc(itemsHref({ status: 'fail', sev: d.s })) + '"' + tip(sevLabel(d.s), cnt(d.n, 'nFindings')) + ' aria-label="' + esc(sevLabel(d.s) + ': ' + d.n) + '">' +
         '<rect x="0" y="' + y + '" width="' + W + '" height="' + rowH + '" fill="transparent"/>' +
-        '<text x="0" y="' + (y + 21) + '" font-size="13" fill="#1a1a1a">' + esc(sevLabel(d.s)) + '</text>' +
-        (d.n > 0 ? '<path class="mark" d="' + barPath(lx, y + 8, Math.max(w, 4), 18) + '" style="fill:var(--sev-' + d.s + ')"/>' : '<rect x="' + lx + '" y="' + (y + 16) + '" width="2" height="2" fill="#c9c8c4"/>') +
-        '<text x="' + (lx + Math.max(w, 2) + 8) + '" y="' + (y + 21) + '" font-family="DM Mono, monospace" font-size="12" fill="#646463">' + d.n + '</text></g>';
+        '<text x="0" y="' + (y + 21) + '" font-size="13" fill="#14302a">' + esc(sevLabel(d.s)) + '</text>' +
+        (d.n > 0 ? '<path class="mark" d="' + barPath(lx, y + 8, Math.max(w, 4), 18) + '" style="fill:var(--sev-' + d.s + ')"/>' : '<rect x="' + lx + '" y="' + (y + 16) + '" width="2" height="2" fill="#bccad2"/>') +
+        '<text x="' + (lx + Math.max(w, 2) + 8) + '" y="' + (y + 21) + '" font-family="Arial, sans-serif" font-size="12" fill="#4c6159">' + d.n + '</text></g>';
     });
     return s + '</svg>';
   }
@@ -578,23 +572,23 @@
     function y(v) { return padT + ih * (1 - v / 100); }
     var s = '<svg viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' + esc(L.scoreCourse) + '">';
     [0, 50, 100].forEach(function (g) {
-      s += '<line x1="' + padL + '" x2="' + (width - padR) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="#e8e6e1"/>' +
+      s += '<line x1="' + padL + '" x2="' + (width - padR) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="#dbe7e0"/>' +
         '<text class="axis-label" x="' + (padL - 6) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + g + '</text>';
     });
     var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(p.v).toFixed(1); }).join('');
-    s += '<path d="' + d + '" fill="none" stroke="#6e2dc8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    s += '<path d="' + d + '" fill="none" stroke="#17694f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
     var step = pts.length > 1 ? iw / (pts.length - 1) : iw;
     pts.forEach(function (p, i) {
       var line = p.before == null ? String(p.v) : p.before + ' → ' + p.v;
       s += '<g class="hit"' + tip(p.label + ' · ' + p.title, L.areaScore + ' ' + line) + '><rect x="' + (x(i) - step / 2).toFixed(1) + '" y="' + padT + '" width="' + Math.max(step, 10).toFixed(1) + '" height="' + ih + '" fill="transparent"/>' +
-        '<circle class="mark" cx="' + x(i).toFixed(1) + '" cy="' + y(p.v).toFixed(1) + '" r="' + (i === 0 || i === pts.length - 1 ? 5 : 4) + '" fill="' + (i === 0 ? '#b40f82' : '#6e2dc8') + '" stroke="#fff" stroke-width="2"/></g>';
+        '<circle class="mark" cx="' + x(i).toFixed(1) + '" cy="' + y(p.v).toFixed(1) + '" r="' + (i === 0 || i === pts.length - 1 ? 5 : 4) + '" fill="' + (i === 0 ? '#a01040' : '#17694f') + '" stroke="#fff" stroke-width="2"/></g>';
       if (!compact && (pts.length <= 16 || i % Math.ceil(pts.length / 16) === 0)) {
         s += '<text class="axis-label" x="' + x(i).toFixed(1) + '" y="' + (height - 8) + '" text-anchor="middle">' + esc(p.label) + '</text>';
       }
     });
     var last = pts[pts.length - 1];
-    s += '<text x="' + (x(pts.length - 1) - 6).toFixed(1) + '" y="' + (y(last.v) - 10).toFixed(1) + '" text-anchor="end" font-family="DM Mono, monospace" font-size="12" fill="#1a1a1a">' + last.v + '</text>';
-    s += '<text x="' + (x(0) + 6).toFixed(1) + '" y="' + (y(pts[0].v) + (pts[0].v > 85 ? 18 : -10)).toFixed(1) + '" font-family="DM Mono, monospace" font-size="12" fill="#1a1a1a">' + pts[0].v + '</text>';
+    s += '<text x="' + (x(pts.length - 1) - 6).toFixed(1) + '" y="' + (y(last.v) - 10).toFixed(1) + '" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#14302a">' + last.v + '</text>';
+    s += '<text x="' + (x(0) + 6).toFixed(1) + '" y="' + (y(pts[0].v) + (pts[0].v > 85 ? 18 : -10)).toFixed(1) + '" font-family="Arial, sans-serif" font-size="12" fill="#14302a">' + pts[0].v + '</text>';
     return s + '</svg>';
   }
 
@@ -626,7 +620,7 @@
       '<section class="panel span-12"><div class="hero"><div class="donut-wrap">' + donut(P.index, P.grade, 190) + '<div class="cap">' + esc(L.overallIndex) + '</div></div>' +
       '<div><p class="summary-text">' + esc(D.summary) + '</p><div class="kpis">' + D.kpis.map(kpi).join('') + '</div></div></div></section>' +
       areaPanel +
-      '<section class="panel span-7"><div class="panel-head"><div><h3>' + esc(L.resultsPerArea) + '</h3><div class="sub">' + esc(L.resultsPerAreaSub) + '</div></div>' +
+      '<section class="panel sky span-7"><div class="panel-head"><div><h3>' + esc(L.resultsPerArea) + '</h3><div class="sub">' + esc(L.resultsPerAreaSub) + '</div></div>' +
       '<a class="link-btn" href="#/areas">' + esc(L.showAll) + ' →</a></div><div class="chart">' + areaStacks() + '</div></section>' +
       panels.join('') +
       '<section class="panel span-12"><div class="panel-head"><div><h3>' + esc(L.topItems) + '</h3><div class="sub">' + esc(L.topItemsSub) + '</div></div>' +
@@ -652,7 +646,7 @@
         var sub = f.manual ? (f.comment ? esc(L.comment) + ': ' + esc(f.comment) : '') : H.tableSub ? H.tableSub(f) : '<div class="s">' + esc(f.summary) + '</div>';
         return (note ? '<tr class="group-note"><td></td><td colspan="' + (col ? 5 : 4) + '">' + esc(note) + '</td></tr>' : '') +
           '<tr class="click" tabindex="0" data-finding="' + esc(f.id) + '"><td>' + statusChip(f) + '</td><td class="id">' + esc(f.id) + '</td><td><div class="t">' + esc(f.title) +
-          (f.manual ? '<span class="basic-tag">' + esc(L.manualTag) + '</span>' : '') + '</div>' + (f.manual ? '<div class="s">' + sub + '</div>' : sub) + '</td>' +
+          (f.manual ? '<span class="manual-tag">' + esc(L.manualTag) + '</span>' : '') + '</div>' + (f.manual ? '<div class="s">' + sub + '</div>' : sub) + '</td>' +
           '<td class="hide-sm">' + (D.listAreaCodes ? '<span class="id">' + esc(areaCode(f.area)) + '</span><br>' + esc(areaShort(f.area)) : esc(areaShort(f.area))) + '</td><td>' + sevCell(f) + '</td>' +
           (col ? '<td class="' + (col.cls || '') + '">' + (f.manual ? '<span class="muted">–</span>' : col.cell(f)) + '</td>' : '') + '</tr>';
       }).join('') + '</tbody></table>';
@@ -666,7 +660,7 @@
       '<section class="panel"><table class="data-table"><thead><tr><th>ID</th><th></th><th>' + esc(L.area) + '</th><th>' + esc(L.areaScore) + '</th><th class="hide-sm">' + esc(L.resultsPerAreaSub) +
       '</th><th class="num">' + esc(L.openItems) + '</th></tr></thead><tbody>' + D.areas.map(function (a) {
         return '<tr class="click" tabindex="0" data-go="area/' + esc(a.id) + '"><td class="id">' + esc(a.code) + '</td><td>' + sq(a.status) + '</td><td><div class="t">' + esc(a.title) +
-          (a.basic ? '<span class="basic-tag">BASIC</span>' : '') + '</div>' + (a.summary ? '<div class="s">' + esc(a.summary) + '</div>' : '') + '</td>' +
+          '</div>' + (a.summary ? '<div class="s">' + esc(a.summary) + '</div>' : '') + '</td>' +
           '<td><div class="bar-cell"><span class="bar"><i style="width:' + (a.index || 0) + '%"></i></span><span class="mono">' + esc(areaScore(a)) + '</span></div></td>' +
           '<td class="hide-sm" style="min-width:160px"><div class="stack">' + stackSegments(areaParts(a), a.total || 1, 100) + '</div><div class="s mono">' + esc(counts(a)) + '</div></td>' +
           '<td class="num">' + a.fail + '</td></tr>';
@@ -695,7 +689,7 @@
     var box = '<div class="scorebox"><div class="pct">' + scoreText(a.index) + '<small>' + (INDEX ? '/ 100 · ' + esc(a.grade) : '%') + '</small></div>' +
       '<div class="sub">' + a.assessed + ' ' + esc(L.ofTotal) + ' ' + a.total + ' ' + esc(pl(a.total, 'assessedOfTotal')) + '</div><div class="bar"><i style="width:' + (a.index || 0) + '%"></i></div>' +
       '<div class="counts"><span>✓ ' + a.pass + '</span><span>✗ ' + a.fail + '</span><span>— ' + a.other + '</span></div></div>';
-    var html = head(a.code + ' · ' + L.area + ' ' + (pos + 1) + ' ' + L.ofTotal + ' ' + D.areas.length + (a.basic ? ' · BASIC' : ''), a.title, box) +
+    var html = head(a.code + ' · ' + L.area + ' ' + (pos + 1) + ' ' + L.ofTotal + ' ' + D.areas.length, a.title, box) +
       (a.summary ? '<p class="lead"><span class="muted">' + esc(L.scope) + ': </span>' + esc(a.summary) + '</p>' : '') +
       '<div class="stack" style="height:12px;max-width:900px">' + stackSegments(areaParts(a), a.total || 1, 100) + '</div>' +
       '<div class="subhead">' + esc(L.openItems) + ' (' + open.length + ')</div>' +
@@ -894,7 +888,7 @@
         '</div>';
       D.plan.phases.forEach(function (ph) {
         var when = [ph.when, ph.scoreAfter == null ? '' : L.scoreAfter + ' ' + ph.scoreAfter].filter(Boolean).join(' · ');
-        html += '<section class="phase"><div class="phase-head"><span class="num">' + ph.number + '</span><h3>' + esc(ph.title) + '</h3>' + (when ? '<span class="when">' + esc(when) + '</span>' : '') + '</div>' +
+        html += '<section class="phase"><div class="phase-head"><span class="num' + (ph.number === 1 ? ' now' : '') + '">' + ph.number + '</span><h3>' + esc(ph.title) + '</h3>' + (when ? '<span class="when">' + esc(when) + '</span>' : '') + '</div>' +
           (H.packageView ? '' : '<div class="pkg pkg-head' + (FORECAST ? '' : ' short') + '"><span>' + esc(L.packages) + '</span><span>' + esc(L.owner) + '</span><span>' + esc(L.effort) + '</span><span>' + esc(L.findings) + '</span>' + (FORECAST ? '<span>' + esc(L.scoreAfter) + '</span>' : '') + '</div>') +
           ph.packages.map(function (p) { ids = ids.concat(p.items); return H.packageView ? H.packageView(p, ph) : packageRow(p); }).join('') + '</section>';
       });
@@ -1038,8 +1032,8 @@
     if (commentTimers[id]) { clearTimeout(commentTimers[id]); commentTimers[id] = null; if (t.value !== reviewOf(id).comment) { changeReview(id, { comment: t.value }); } }
   });
 
-  /* takes the ratings from a saved review file or from a JSON export of the findings (field manualReview): matched by the id, the id of the
-     older dashboards (area-M1) or the text of the item */
+  /* takes the ratings from a saved review file or from a JSON export of the findings (field manualReview): matched by the id or the
+     text of the item */
   function importReviews(e) {
     var file = e.target.files && e.target.files[0];
     var msg = document.getElementById('m-msg');
@@ -1052,7 +1046,7 @@
         var list = Array.isArray(data) ? data : data && Array.isArray(data.manualReview) ? data.manualReview : [];
         list.forEach(function (entry) {
           if (!entry || typeof entry !== 'object') { return; }
-          var m = reviewById[entry.id] || reviewByOld[entry.id];
+          var m = reviewById[entry.id];
           if (!m || (entry.text && entry.text !== m.title)) { m = reviewItems.filter(function (x) { return entry.text && x.title === entry.text; })[0] || m; }
           if (!m) { return; }
           var r = cleanReview(entry);

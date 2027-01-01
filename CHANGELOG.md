@@ -4,6 +4,18 @@ All notable changes to the Security Scanner. The version is set in `Directory.Bu
 
 ## Unreleased
 
+### No leftovers of earlier versions
+
+- The schema describes only the current findings file: the layouts 1.x and 3.x, the former tool names and the profiles Basic and Advanced are removed.
+  The dashboard no longer reads the older storage keys of the manual review.
+
+### New look of the dashboard
+
+- Fir green, yellow and light blue surfaces with rounded corners replace the violet and magenta look, the black frames and the colour bar at the top.
+- Severity has its own scale: critical (crimson), high (red), medium (orange), low (blue). Red and orange are only used for ratings.
+- The ring of the index has the colour of the grade. Status marks are round. DM Mono is only used for ids and technical values.
+- The kinds of implementation have new colours.
+
 ### Documentation
 
 - All pages are in English. `docs/GPO-BASELINE.md` describes the fields of a catalog. Internal notes are no longer part of the repository.
@@ -66,7 +78,7 @@ All notable changes to the Security Scanner. The version is set in `Directory.Bu
 ### New name: security-baseline-scanner
 
 - The scanner is now called `security-baseline-scanner` (before: Baseline-Security Scanner): the program, the file names, `metadata.tool.name` and `reportContent.filePrefix`.
-  `metadata.tool.product` is now `Security Scanner`. The schema still accepts the former names.
+  `metadata.tool.product` is now `Security Scanner`.
 - The report, the appendix and the dashboard have no logo, company or contact data any more. The namespace of the XML exports starts with `urn:ad-security-scanner:`.
 
 ### Report, appendix and dashboard; a scanner of its own
@@ -366,10 +378,8 @@ Scanner). The format is described in [`docs/schema/FORMAT-4.0.md`](docs/schema/F
   before and after each package. A package of a Group Policy object names it in `gpo { name, id, link }`.
 - Scores may be `null` when nothing could be rated.
 - The rating models do not change: the posture index and the weighted conformity are computed as before.
-- `--history` reads findings files of format 4.0 and of layout 3.x.
 - A new test project `tests/ADSecurityScanner.Schema.Tests` checks every file the scanners write against the schema. Its validator and the
   report renderer's validator are tested against the same cases in `docs/schema/examples/validator-cases.json`.
-- Layouts 3.x and 1.x are described by `docs/schema/findings-legacy.schema.json`. The report renderer still reads them.
 
 ### Tests
 

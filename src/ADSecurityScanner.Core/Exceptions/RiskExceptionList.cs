@@ -7,7 +7,7 @@ namespace ADSecurityScanner.Core.Exceptions;
 /// <summary>One accepted risk: a check or a single baseline setting that the organisation has decided to live with.</summary>
 public sealed record RiskException
 {
-    /// <summary>Id of the check (<c>PC-GPB-205</c>, <c>AE001</c>). Either this or <see cref="SettingId"/>.</summary>
+    /// <summary>Id of the check (<c>AD-0925</c>, <c>AD-0501</c>). Either this or <see cref="SettingId"/>.</summary>
     public string? Id { get; init; }
 
     /// <summary>Id of a baseline setting (<c>CIS-18.10.7.1</c>, <c>GPB-R385</c>, <c>CISW11-2.3.7.1</c>).</summary>

@@ -6,7 +6,7 @@ using Xunit;
 
 namespace ADSecurityScanner.Baseline.Core.Tests;
 
-/// <summary>The management summary and the title of the report are written by the scanner into the findings file; the report renderer only shows them.</summary>
+/// <summary>The management summary and the title of the report are written by the scanner into the findings file; the dashboard only shows them.</summary>
 public class ManagementSummaryTests : IDisposable
 {
     private readonly string _folder = Path.Combine(Path.GetTempPath(), "baseline-summary-tests-" + Guid.NewGuid().ToString("N"));

@@ -17,9 +17,8 @@
   <ItemGroup>
     <!-- the simulation seeds and the schema are copied next to the tests: no test walks up the directory tree to find them -->
     <None Include="..\..\data\baseline\*.json" Link="data\baseline\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
-    <!-- findings.schema.json describes format 4.0, findings-legacy.schema.json the layout 1.4 that the scanner still writes -->
+    <!-- findings.schema.json describes format 4.0 -->
     <None Include="..\..\docs\schema\findings.schema.json" Link="schema\findings.schema.json" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\..\docs\schema\findings-legacy.schema.json" Link="schema\findings-legacy.schema.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

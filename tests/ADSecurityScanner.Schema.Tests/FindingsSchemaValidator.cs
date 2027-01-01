@@ -8,11 +8,10 @@ namespace ADSecurityScanner.Schema.Tests;
 public sealed class SchemaException(string message) : Exception(message);
 
 /// <summary>
-/// A small validator for the findings schemas (<c>docs/schema/findings.schema.json</c> and <c>findings-legacy.schema.json</c>), written for the tests so
+/// A small validator for the findings schema (<c>docs/schema/findings.schema.json</c>), written for the tests so
 /// that they need no package. It knows the 19 keywords of JSON Schema 2020-12 that the schemas use and nothing more: a schema with another keyword
-/// is refused (<see cref="SchemaException"/>). It follows <c>adsr_report/model/findings_schema.py</c> of the renderer step by step, with the same
-/// order of checks and the same JSON paths; both validators are tested against the same cases (<c>docs/schema/examples/validator-cases.json</c>).
-/// Extend both before a schema uses a new keyword. <c>format</c> is an annotation and is not checked.
+/// is refused (<see cref="SchemaException"/>). It is tested against
+/// the cases of <c>docs/schema/examples/validator-cases.json</c>. Extend it before the schema uses a new keyword. <c>format</c> is an annotation and is not checked.
 /// </summary>
 public sealed class FindingsSchemaValidator
 {

@@ -5,12 +5,9 @@ Format 4.0 is the one layout of the findings file of every scanner of the Securi
 - the ad-security-scanner writes a **findings document**;
 - the security-baseline-scanner writes a **baseline document**: one computer against one baseline.
 
-The file is the only interface to the report renderer. The renderer builds the report, the appendix and the dashboard of every scanner with one
-code path. It reads only the file and builds no text about the run.
+`Rendering/` of each scanner makes the dashboard (HTML and Markdown) from this file only and builds no text about the run.
 
-The schema is [`findings.schema.json`](findings.schema.json). The layouts before it (AD 3.x, baseline 1.x) are described by
-[`findings-legacy.schema.json`](findings-legacy.schema.json). The scanners no longer write them. The renderer still reads them: a legacy adapter
-turns them into the 4.0 model.
+The schema is [`findings.schema.json`](findings.schema.json).
 
 Code: `src/ADSecurityScanner.Core/Reporting/DisplayStatus.cs` and `FindingsDocument.cs` (shared parts), `JsonFindingsExporter.cs` and
 `ReportContent.cs` (AD), `src/ADSecurityScanner.Baseline.Core/Reporting/BaselineJsonExporter.cs`, `BaselineActionPlan.cs` and
@@ -53,7 +50,7 @@ expected and the actual value of a baseline setting are always English.
 `completedAt`, `simulation`, `anonymized` and `target`.
 
 - `tool.product` is always `Security Scanner`. `tool.version` is `vMAJOR.MINOR.PATCH` from `Directory.Build.props`.
-- `profile` is `ad` or `baseline`; AD files of earlier versions have `basic` or `advanced`.
+- `profile` is `ad` or `baseline`.
 - `target { kind, name, displayName, domain, forest }`: `kind` is `domain` (AD) or `host` (baseline). `displayName` is the finished text to show,
   for example `lab.local` or `SIM-MS01 (corp.example.com)`. With `--anonymize` it is `DOMAIN-1` or `HOST-1 (DOMAIN-1)`.
 
@@ -94,9 +91,7 @@ The scanner writes every text about the run. The core texts are `subject`, `clai
 - `method`: `title`, five `steps[]`, the rating `scale[]` (section 4), `notes[]`, `identifiers[]` and `identifierNotes[]`.
 - `manualReviewLead`: the whole lead of the chapter on manual review items (section 5).
 
-The renderer keeps only its own interface labels (headings, names of key figures, filters, names of severities), the notes on
-confidentiality and on the appendix, the introduction of the appendix, the legend of the counters and the words of the effort (quick,
-medium, project).
+The dashboard adds only the labels of its layout.
 
 ### areas
 
@@ -113,7 +108,7 @@ Each entry: `id`, `kind` (`check` or `setting`), `title`, `area` (the area it is
 `severity`, `status`, `displayStatus`, `summary`, `description`, `recommendation`, `controls`, and either `check` or `setting`.
 
 - `status` is the status of the scanner (AD: the outcome; baseline: the status of the setting).
-- `displayStatus` is what the documents show (section 3). The renderer colours, filters and counts entries only by it.
+- `displayStatus` is what the documents show (section 3). The dashboard colours, filters and counts entries only by it.
 - `controls` are the safeguards of the framework named in `reportContent.controlsLabel` (CIS Controls v8.1).
 
 ### notes
@@ -195,7 +190,7 @@ Labels:
 - `reportContent.method.scale[]` is `{ status, label, text }` per display status, in the order of section 3. A value the scanner never writes is
   left out. Both scanners write all six.
 - `reportContent.statusLabels` holds only labels of single statuses of the scanner that differ from the label of their display status.
-- The renderer shows `statusLabels[status]`. Without one, it shows the label of `displayStatus` from the scale.
+- The dashboard shows `statusLabels[status]`. Without one, it shows the label of `displayStatus` from the scale.
 
 | Scanner | `statusLabels` |
 | --- | --- |
@@ -209,7 +204,7 @@ What an automated tool cannot decide, the auditor confirms. Every scanner can ha
 - `areas[].manualReview[]`: `{ id, title, text? }` in the language of the file. `id` is stable, for example `PG03-MR-01`. `title` is the short
   item, `text` the details.
 - `counts.manualReview` counts these items. `counts.manual` counts only entries with display status `manual`.
-- The renderer shows one chapter and one dashboard view "Manual review items" for both kinds, grouped by area. It appears only when there is at
+- The dashboard shows one chapter and one dashboard view "Manual review items" for both kinds, grouped by area. It appears only when there is at
   least one of them. Its lead is `reportContent.manualReviewLead`.
 
 | Scanner | Manual review |
@@ -234,14 +229,13 @@ owner?, effort?, fail, objects, scoreBefore, scoreAfter, itemIds }`.
 ### ad-security-scanner
 
 The plan is built by `Reporting/ActionPlan.cs` (`docs/ACTION-PLAN.md`). There are three phases with a time in `when` ("this week", "next weeks",
-"this quarter"). A package appears only when it has an open check. Each package has `owner` and `effort` (`quick`, `medium`, `project`). `fail` is the former `failed` plus `warnings`. `objects`
+"this quarter"). A package appears only when it has an open check. Each package has `owner` and `effort` (`quick`, `medium`, `project`). `fail` counts `Fail` and `Warning`. `objects`
 is the number of affected objects. The scores are the posture index (`IndexWith`). `note` explains the cap of the index. An AD package has no
 `gpo`.
 
 ### security-baseline-scanner
 
-The scanner builds the plan (`BaselineActionPlan.cs`). Up to layout 1.4 the renderer built the work packages; the grouping and the order are
-the same. The open settings (Deviates, NotConfigured) are grouped by where they have to be changed:
+The scanner builds the plan (`BaselineActionPlan.cs`). The open settings (Deviates, NotConfigured) are grouped by where they have to be changed:
 
 | Group | Package `id` | Package title |
 | --- | --- | --- |
@@ -257,7 +251,7 @@ the same. The open settings (Deviates, NotConfigured) are grouped by where they 
 - Each group is one phase, in this order. An empty phase is left out.
 - Within a phase the packages are ordered by the weight of their settings (High 3, Medium 2, Low 1), then their number, then their title.
   Within a package the settings are ordered by severity and then by id.
-- `when` is always empty: the baseline plan gives no time. The renderer shows no time for an empty `when`.
+- `when` is always empty: the baseline plan gives no time. The dashboard shows no time for an empty `when`.
 - `fail` and `objects` are both the number of settings of the package. There is no `owner` and no `effort`.
 - `scoreBefore` and `scoreAfter` are the weighted conformity with the settings of the package and of every package before it counted as met.
 - `note` says how many open settings are in how many packages.
@@ -268,7 +262,7 @@ the same. The open settings (Deviates, NotConfigured) are grouped by where they 
 ## 7. Score null
 
 `rating.score`, `areas[].score`, `actionPlan.scoreNow`, `phases[].scoreAfter`, `packages[].scoreBefore` and `packages[].scoreAfter` may be
-`null`. The renderer then shows "–" and no course of the score.
+`null`. The dashboard then shows "–" and no course of the score.
 
 - AD: the run scores are `null` when the grade is `N/A` (less than 50 % of the checks assessed). `scannerData.posture.rawIndex` is then `null`
   too. The score of an area is `null` when no check of the area was assessed.
@@ -279,20 +273,20 @@ the same. The open settings (Deviates, NotConfigured) are grouped by where they 
 
 ### ad-security-scanner (`$defs/adSecurityScanner`)
 
-- `metadata.profile` `ad` (earlier versions: `basic` or `advanced`); `target.kind` `domain` with `domain` and `forest`.
+- `metadata.profile` `ad`; `target.kind` `domain` with `domain` and `forest`.
 - `reportContent.assessmentNotes { partial }` and `reportContent.attackPaths { title, lead, target, broadEntry, none, notRun }`.
-- `areas[]`: ids `PG01` to `PG13`, `manualReview[]`; `profiles[]` only in files of earlier versions.
+- `areas[]`: ids `PG01` to `PG13`, `manualReview[]`.
 - `items[].controls`: text like `5.4 Restrict administrator privileges to dedicated administrator accounts`. The structure stays in
   `check.cisControls[] { safeguard, control, title }`.
 - `items[].check`: `category`, `riskArea`, `package`, `tier`, `assessment` (`complete`, `partial`, `notReadable`, `notPresent`),
   `riskAndImpact`, `collectionNote`, `details`, `table`, `mitreAttackTechniques`, `cvssScore`, `cvssVector`, `riskScore`, `affectedCount`,
   `postureWeight`, `cisControls`, `tracking { status, owner, due, ticket, note }`, `trend`, `acceptedRisk`, the long texts and references, and
-  `data` (for example `attackPaths` and `graph` of PC-PATH-001).
+  `data` (for example `attackPaths` and `graph` of AD-1301).
 - `items[].recommendation` of a passed check starts with "Keep this state and monitor changes."
 - `scannerData`: `passiveMode`, `scope`, `checksRun`, `auditAreaCatalogVersion`, `cisControlsVersion`, `exceptionsFile`, `trackingFile`,
   `historyRuns`, `totalFindings`, `averageRiskScore`, `posture { rawIndex, ceilingApplied, scoringModel, areas, categories }` and `history`.
 
-`History/RunSnapshot.cs` reads AD files of format 4.0 and of layout 3.x for `--history`. It refuses a baseline document.
+`History/RunSnapshot.cs` reads findings files for `--history`. It refuses a baseline document.
 
 ### security-baseline-scanner (`$defs/baselineSecurityScanner`)
 
@@ -306,92 +300,12 @@ the same. The open settings (Deviates, NotConfigured) are grouped by where they 
 - `scannerData`: `baseline { id, name, source, catalogVersion, level, fitsComputer, excluded }`, `summary` (the counts by status of the
   scanner, `compliancePercent`, `deviatesBySeverity`, `byImplementation`), `host`, `os`, `level`, `elevated`, `policy`, `installedRoles`,
   `exceptionsFile`, `collectors`.
-- `scannerData.summary.deviatesBySeverity` counts only `Deviates`, as in 1.x. `rating.failBySeverity` counts `NotConfigured` as well.
+- `scannerData.summary.deviatesBySeverity` counts only `Deviates`. `rating.failBySeverity` counts `NotConfigured` as well.
 
-## 9. Changes from AD 3.4 and baseline 1.4
+## 9. Validation
 
-### Behaviour
-
-- An AD warning and a baseline `NotConfigured` are shown as not met. The counters `failed` and `warnings` become one `fail`.
-- There is no display status `partial` or `warn`. A partly assessed AD check is `pass` or `fail` with a note on the collection.
-- A partly assessed AD fail counts in `failBySeverity` and in the number of critical and open findings.
-- An AD area with only warnings has status `fail` (was `warning`). The management summary counts it as an area with requirements not met.
-- AD areas are in one language.
-- The baseline action plan is built by the scanner. It has phase headings and a course of the score; `when` stays empty.
-- Both scanners can hand manual review items to the report (section 5).
-- The texts about the run come from the file: `noOpenItems`, `unrated`, `collection.limitations`, `actionPlan.note`.
-
-### ad-security-scanner 3.4 to 4.0
-
-| 3.4 | 4.0 |
-| --- | --- |
-| `metadata.schemaVersion` `3.4` | `metadata.schemaVersion` `4.0`; new `metadata.documentKind` `findings` |
-| `metadata.tool`, `reportTitle`, `profileTitle`, `profile`, `language`, `startedAt`, `completedAt`, `simulation`, `anonymized`; `managementSummary` | unchanged |
-| `metadata.domain`, `metadata.forest` | `metadata.target.name`, `.displayName`, `.domain`, `.forest` |
-| `metadata.collectionWarnings` | `collection.warnings` |
-| `metadata.passiveMode`, `scope`, `checksRun`, `auditAreaCatalogVersion`, `cisControlsVersion`, `exceptionsFile`, `trackingFile`, `historyRuns`, `totalFindings`, `averageRiskScore` | `scannerData.*` (same names) |
-| `posture.index` | `rating.score` |
-| `posture.grade`, `posture.coverage` | `rating.grade`, `rating.coverage` |
-| `posture.criticalFailures` | `rating.secondary[key=criticalFailures].value` |
-| `posture.rawIndex`, `ceilingApplied`, `scoringModel`, `areas`, `categories` | `scannerData.posture.*` |
-| `history` | `scannerData.history` |
-| `reportContent.method.scale[] { status, text }` with `warn` and `partial` | `reportContent.method.scale[] { status, label, text }` with the six display statuses |
-| `reportContent.collectiveNotes[] { ids, text }` | `notes[] { key: collective, ids, text }` |
-| `reportContent.planNote` | `actionPlan.note` |
-| `auditAreas[]` | `areas[]` |
-| `auditAreas[].title`, `shortTitle`, `summary` `{ de, en }` | `areas[].title`, `shortTitle`, `summary` in the language of the file |
-| `auditAreas[].index` | `areas[].score` |
-| `auditAreas[].status` `pass`, `warning`, `fail`, `notAssessed` | `areas[].status` `pass`, `fail`, `notAssessed` |
-| `auditAreas[].checks`, `assessed`, `passed`, `failed`, `warnings`, `accepted`, `notAssessed` | `areas[].counts` by display status |
-| `auditAreas[].checkIds`, `openFindings` | `areas[].itemIds`, `openItemIds` |
-| `auditAreas[].manualReview[] { de, en }` | `areas[].manualReview[] { id, title }` |
-| `actionPlan.indexNow` | `actionPlan.scoreNow` |
-| `phases[].indexAfter` | `phases[].scoreAfter` |
-| `packages[].failed` + `packages[].warnings` | `packages[].fail` |
-| `packages[].indexBefore`, `indexAfter` | `packages[].scoreBefore`, `scoreAfter` |
-| `packages[].findings` | `packages[].itemIds` |
-| `findings[]` | `items[]` with `kind` `check` |
-| `findings[].outcome` | `items[].status`; new `items[].displayStatus` |
-| `findings[].auditArea`, `auditAreas` | `items[].area`, `items[].areas` |
-| `findings[].mitigationSteps` | `items[].recommendation` |
-| `findings[].cisControls[]` | `items[].controls[]` as text and `check.cisControls[]` as structure |
-| `findings[].status` (tracking status) and `findings[].tracking` | `check.tracking { status, owner, due, ticket, note }` |
-| `findings[].area` (risk area of the plan) | `check.riskArea` |
-| `findings[].package`, `tier`, `assessment`, `trend`, `acceptedRisk`, `postureWeight` and the other fields of a finding | `check.*` (same names) |
-
-### security-baseline-scanner 1.4 to 4.0
-
-| 1.4 | 4.0 |
-| --- | --- |
-| `metadata.schemaVersion` `1.4` | `metadata.schemaVersion` `4.0`; new `metadata.documentKind` `baseline` and `metadata.profile` `baseline` |
-| `metadata.tool`, `reportTitle`, `profileTitle`, `language`, `startedAt`, `completedAt`, `simulation`, `anonymized` | unchanged |
-| `metadata.host` | `scannerData.host`; name and domain also in `metadata.target` |
-| `metadata.os`, `level`, `elevated`, `installedRoles`, `exceptionsFile`, `policy`, `collectors` | `scannerData.*` (same names) |
-| `metadata.collectionWarnings` | `collection.warnings` |
-| `baselines[0]` (exactly one entry) | the document itself |
-| `baselines[0].id`, `name`, `source`, `catalogVersion`, `level`, `fitsComputer`, `excluded` | `scannerData.baseline.*` |
-| `baselines[0].managementSummary` | `managementSummary` |
-| `summary.weightedCompliancePercent` | `rating.score` |
-| `summary.grade`, `summary.coverage` | `rating.grade`, `rating.coverage` |
-| `summary.compliancePercent` | `rating.secondary[key=compliancePercent].value` and `scannerData.summary.compliancePercent` |
-| `summary.deviatesBySeverity` | `scannerData.summary.deviatesBySeverity` (only Deviates); new `rating.failBySeverity` (Deviates and NotConfigured) |
-| `summary.total`, `assessed`, `compliant`, `deviates`, `notConfigured`, `defaultCompliant`, `accepted`, `manual`, `notAssessable`, `notApplicable`, `byImplementation` | `scannerData.summary.*`; new `rating.counts` by display status |
-| `baselines[0].areas[] { name, assessed, compliant, deviates, compliancePercent, byImplementation }` | `areas[]`: `id` (slug), `title` and `shortTitle` (name), `score` (compliancePercent), `counts`, `byImplementation` |
-| `baselines[0].results[]` | `items[]` with `kind` `setting` |
-| `results[].id`, `title`, `severity`, `status`, `controls`, `recommendation` | `items[].*` (same names); new `items[].displayStatus` |
-| `results[].area` (name) | `items[].area` and `items[].areas[0]` (slug of the name) |
-| `results[].explanation.why`, `.description` | also `items[].summary`, `items[].description` |
-| `results[].expected`, `actual`, `cisId`, `profile`, `source`, `explanation`, `implementation`, `note` | `items[].setting.*` |
-| `reportContent.method.scale[] { status, text }` by status of the scanner | `reportContent.method.scale[] { status, label, text }` by display status |
-| `reportContent.defaultCompliantLabel` | `reportContent.statusLabels.DefaultCompliant` |
-| `reportContent.incompleteSourcesNote` | `collection.limitations[key=policySourcesIncomplete]` |
-| `reportContent.hints` | `notes[] { key, count, text }` |
-| `reportContent.packages` (titles and goals; the renderer built the packages) | `actionPlan` (built by the scanner) |
-
-## 10. Validation
-
-Two validators check files against the schemas. Both know exactly the 19 keywords the schemas use and refuse any other keyword. Annotations such as `description`
-and `format` are not checked. Neither needs a package.
+One validator checks files against the schema. It knows exactly the 19 keywords the schema uses and refuses any other keyword. Annotations such as `description`
+and `format` are not checked. It needs no package.
 
 - **Scanner:** `tests/ADSecurityScanner.Schema.Tests/FindingsSchemaValidator.cs`. `ScannerOutputSchemaTests` checks in `dotnet test` every
   file the scanners write: AD; AD passive and anonymized; baseline member, Windows 11 and domain controller; a
@@ -400,18 +314,10 @@ and `format` are not checked. Neither needs a package.
   checked automatically and with accepted settings (`manual`, `accepted`); the baseline from a seed without administrator rights and without
   the security policy, the audit policy and the user registry (`notAssessable`, limitation `notElevated`). The test writes the catalog, the seed
   and the exceptions itself. The simulation never gives the outcome `Error` of the ad-security-scanner; it is shown as `notAssessable` (section 3).
-- **Renderer:** `adsr_report/model/findings_schema.py` in the `report-renderer` repository. It checks every file the renderer reads.
-  `python3 -m adsr_report.validate <file>` checks files without rendering and ends with exit code 1 on a violation.
 
 A number is an `integer` only when it is written without a fraction and without an exponent (`55.0` is not).
 
-Both validators are tested against the same cases in [`examples/validator-cases.json`](examples/validator-cases.json): keyword cases, schemas
-both must refuse, and document cases (an example file with edits by JSON pointer and the expected violations). See
-[`examples/README.md`](examples/README.md). A test in each repository fails when a keyword of the validator has no case.
+The validator is tested against the cases in [`examples/validator-cases.json`](examples/validator-cases.json); see [`examples/README.md`](examples/README.md).
+A test fails when a keyword of the validator has no case.
 
-Copies:
-
-- Copy `findings.schema.json` and `findings-legacy.schema.json` byte for byte to `report-renderer/adsr_report/resources/`.
-- Copy the JSON files of `examples/` byte for byte to `report-renderer/tests/fixtures/format-4.0/`.
-- The schema may use only the keywords the renderer's validator knows. To add a keyword, extend both validators, add cases to
-  `validator-cases.json` and copy the file.
+The schema, the validator and the files of `examples/` are the same in both scanners, byte for byte. Change them in both.

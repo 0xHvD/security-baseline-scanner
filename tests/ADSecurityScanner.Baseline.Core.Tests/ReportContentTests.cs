@@ -8,7 +8,7 @@ namespace ADSecurityScanner.Baseline.Core.Tests;
 
 /// <summary>
 /// The texts of the report that are specific to the security-baseline-scanner (cover, closing line, method chapter, label of the CIS Controls, the
-/// recommendation of each setting) are written by the scanner into the findings file (format 4.0); the report renderer only shows them.
+/// recommendation of each setting) are written by the scanner into the findings file (format 4.0); the dashboard only shows them.
 /// </summary>
 public class ReportContentTests : IDisposable
 {
@@ -43,7 +43,6 @@ public class ReportContentTests : IDisposable
     {
         Assert.Equal("In der Gruppenrichtlinie „CIS Hardening“ (verknüpft mit OU=Servers,DC=corp,DC=example,DC=com) ändern. Sollwert: 1.",
             Recommendation("de", "Deviates", "GroupPolicy", Gpo));
-        // the report renderer named the link with the German words in both languages up to layout 1.3
         Assert.Equal("Change it in the Group Policy “CIS Hardening” (linked to OU=Servers,DC=corp,DC=example,DC=com). Expected: 1.",
             Recommendation("en", "Deviates", "GroupPolicy", Gpo));
     }
@@ -156,7 +155,7 @@ public class ReportContentTests : IDisposable
 
         Assert.Equal("The computer name, the domain and the names of the Group Policy objects are replaced by fixed labels (--anonymize).",
             Content("en", anonymized: true).Method.Notes[5]);
-        // the note on confidentiality is added by the report renderer
+        // the note on confidentiality is added by the dashboard
         Assert.DoesNotContain(Content("de", byLevel: 1, anonymized: true, warnings: 1).Method.Notes, n => n.Contains("vertraulich"));
     }
 

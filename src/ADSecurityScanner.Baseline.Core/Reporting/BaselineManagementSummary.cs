@@ -31,7 +31,7 @@ public sealed record BaselineSummaryText(string Grade, string Text);
 /// Writes the management summary of the report of a baseline run, graded by the rating: the first sentence follows the grade (A the computer meets
 /// the baseline almost completely, B largely, C only partly, D clearly deviates, F does not meet it, N/A too little could be read), then come the
 /// numbers (conformity, deviations, settings not configured), how the settings are implemented, the urgency by grade and what limits the result.
-/// The scanner writes it into the findings file (<c>baselines[].managementSummary</c>); the report renderer only shows it.
+/// The scanner writes it into the findings file (<c>baselines[].managementSummary</c>); the dashboard only shows it.
 /// </summary>
 public static class BaselineManagementSummary
 {

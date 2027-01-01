@@ -5,9 +5,8 @@ using Xunit;
 namespace ADSecurityScanner.Schema.Tests;
 
 /// <summary>
-/// The validator against the shared cases of <c>docs/schema/examples/validator-cases.json</c>. The renderer tests its own validator
-/// (<c>adsr_report/model/findings_schema.py</c>) against the same file (<c>tests/fixtures/format-4.0/validator-cases.json</c>, a byte-for-byte copy of
-/// this folder), so the two validators cannot drift apart unnoticed: each case gives whether the value is valid and the JSON paths of the violations.
+/// The validator against the cases of <c>docs/schema/examples/validator-cases.json</c>: each case gives whether the value is valid
+/// and the JSON paths of the violations.
 /// </summary>
 public class ValidatorCaseTests
 {
@@ -119,11 +118,8 @@ public class ValidatorCaseTests
         Assert.True(missing.Count == 0, "keywords without a case: " + string.Join(", ", missing));
     }
 
-    [Theory]
-    [InlineData("findings.schema.json")]
-    [InlineData("findings-legacy.schema.json")]
-    public void The_schemas_use_only_keywords_the_validator_knows(string file) =>
-        FindingsSchemaValidator.Load(Path.Combine(AppContext.BaseDirectory, "schema", file)).CheckSchema();
+    [Fact]
+    public void The_schema_uses_only_keywords_the_validator_knows() => Format4.Value.CheckSchema();
 
     /// <summary>Sets the value at a JSON pointer (a new member, or an entry of an array) or removes it.</summary>
     private static void Apply(JsonNode document, JsonElement edit)

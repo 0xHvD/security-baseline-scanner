@@ -180,7 +180,7 @@ internal sealed class ContentTexts
     private static IReadOnlyList<string> Trimmed(JsonElement e, string name) => e.Strings(name).Select(x => x.Trim()).Where(x => x.Length > 0).ToList();
 }
 
-/// <summary>One findings file of format 4.0, read completely. The report, the appendix and the dashboard are drawn from this model only.</summary>
+/// <summary>One findings file of format 4.0, read completely. The dashboard is drawn from this model only.</summary>
 internal sealed class FindingsModel
 {
     private readonly Dictionary<string, Item> _byId = new(StringComparer.OrdinalIgnoreCase);

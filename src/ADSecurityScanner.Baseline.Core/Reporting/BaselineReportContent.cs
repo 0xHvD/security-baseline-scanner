@@ -129,7 +129,7 @@ public sealed record ReportIdentifier(string Id, string Meaning);
 /// cover, the closing line, the method chapter, the label of the CIS Controls, the labels of the statuses, the hints, the limitations of the run, the
 /// titles of the phases and the note of the action plan, and the recommendation of each setting that does not meet the baseline. The scanner writes
 /// them into the findings file (<c>reportContent</c>, <c>notes</c>, <c>collection.limitations</c>, <c>actionPlan</c>, <c>items[].recommendation</c>);
-/// the report renderer only shows them.
+/// the dashboard only shows them.
 /// </summary>
 public static class BaselineReportContent
 {
@@ -150,7 +150,7 @@ public static class BaselineReportContent
         var ids = input.ResultIds.ToList();
         var identifiers = Families.Where(f => ids.Any(id => f.Pattern.IsMatch(id))).Select(f => new ReportIdentifier(f.Id, T(f.German, f.English))).ToList();
         var method = new ReportMethod(T("Durchführung des Baseline-Checks", "How the baseline check is performed"), steps, scale, Notes(input), identifiers, Array.Empty<string>());
-        // "in 14 Bereichen" (dative); the renderer up to layout 1.3 wrote "in 14 Bereiche" and had no singular for the settings
+        // "in 14 Bereichen" (dative)
         var areas = input.Areas == 1 ? T("1 Bereich", "1 area") : T($"{input.Areas} Bereichen", $"{input.Areas} areas");
         var settings = input.Total == 1 ? T("1 Einstellung", "1 setting") : T($"{input.Total} Einstellungen", $"{input.Total} settings");
         return new ReportContent(
@@ -305,7 +305,7 @@ public static class BaselineReportContent
     public static string ProfileTitle(string name) => T("Baseline-Check · ", "Baseline check · ") + name;
 
     /// <summary>
-    /// The notes on how the settings are implemented (port of <c>hints()</c> of the report renderer): settings that meet the baseline only through the
+    /// The notes on how the settings are implemented: settings that meet the baseline only through the
     /// Windows default or a local setting, settings from MDM, settings that differ from a policy and settings of unknown source. Only hints with a count.
     /// </summary>
     public static IReadOnlyList<ReportHint> Hints(IEnumerable<WrittenResult> results)
@@ -314,7 +314,7 @@ public static class BaselineReportContent
         var met = all.Where(r => r.Status is "Compliant" or "DefaultCompliant").ToList();
         var hints = new List<ReportHint>();
 
-        // one text for a single setting and one for several ({n}); the renderer up to layout 1.3 had only the plural
+        // one text for a single setting and one for several ({n})
         void Add(string key, int count, string germanOne, string englishOne, string german, string english)
         {
             if (count > 0)
@@ -382,7 +382,7 @@ public static class BaselineReportContent
                      $"Change it in the Group Policy “{layer.Name}”{(noLink ? string.Empty : $" (linked to {layer.Link})")}. {target}.");
         }
 
-        // the report renderer reads only the overridden values that name a layer
+        // the dashboard reads only the overridden values that name a layer
         if (kind == "LocalSetting" && overridden?.FirstOrDefault(o => o.Layer is not null) is { Layer: { } first } value)
         {
             return T($"Ein lokaler Wert übersteuert die Gruppenrichtlinie „{first.Name}“ (sie sagt {value.Value}). Lokalen Wert entfernen oder die Richtlinie erzwingen. {target}.",

@@ -7,9 +7,9 @@
    "name": "ad-security-scanner",
    "version": "v0.9.0"
   },
-  "reportTitle": "AD Security Advanced Check",
-  "profileTitle": "Advanced AD Security Check",
-  "profile": "advanced",
+  "reportTitle": "AD Security Check",
+  "profileTitle": "Active Directory Security Check",
+  "profile": "ad",
   "language": "en",
   "startedAt": "2026-12-02T15:06:35.0844025+00:00",
   "completedAt": "2026-12-02T15:06:37.8430879+00:00",
@@ -69,7 +69,7 @@
     "key": "partialAssessment",
     "text": "Teilweise bewertbar.",
     "ids": [
-     "PC-INF-004"
+     "AD-0614"
     ]
    }
   ]
@@ -78,11 +78,11 @@
   "subject": "Active Directory Security",
   "claim": "Know where your Active Directory stands",
   "closing": "Your directory.",
-  "profile": "Advanced",
-  "badge": "Advanced Check",
+  "profile": "Active Directory",
+  "badge": "AD Security Check",
   "mode": "Simulation",
-  "filePrefix": "AD-Security-Scanner-Advanced",
-  "areasLead": "The Advanced check rates 13 audit areas with 160 automated checks. The index per audit area ranges from 0 to 100 and weights each check by its severity (CVSS).",
+  "filePrefix": "ad-security-scanner",
+  "areasLead": "The check rates 13 audit areas with 160 automated checks. The index per audit area ranges from 0 to 100 and weights each check by its severity (CVSS).",
   "planLead": "The open findings are grouped into work packages with a common cause and ordered in three phases: first the paths to domain takeover, then the attack surface, finally hardening and operations. The index after each package shows the effect (today 13).",
   "manualReviewLead": "Concepts, processes and the installed patch level are not visible in the directory.",
   "attackPaths": {
@@ -205,10 +205,6 @@
    "title": "Domain, forest and trust configuration",
    "shortTitle": "Domain & trusts",
    "summary": "Functional levels as well as type and hardening of existing trusts",
-   "profiles": [
-    "basic",
-    "advanced"
-   ],
    "status": "fail",
    "score": 15,
    "grade": "F",
@@ -223,16 +219,16 @@
     "manualReview": 2
    },
    "itemIds": [
-    "PC-KRB-003",
-    "CP-AD-071",
-    "CP-AD-073",
-    "CP-AD-083"
+    "AD-0109",
+    "AD-0108",
+    "AD-0107",
+    "AD-0105"
    ],
    "openItemIds": [
-    "CP-AD-071",
-    "PC-KRB-003",
-    "CP-AD-073",
-    "CP-AD-083"
+    "AD-0108",
+    "AD-0109",
+    "AD-0107",
+    "AD-0105"
    ],
    "manualReview": [
     {
@@ -251,10 +247,6 @@
    "title": "Password, account and fine-grained password policies",
    "shortTitle": "Password policies",
    "summary": "Policies for password quality and account lockout including fine-grained policies for special groups of accounts",
-   "profiles": [
-    "basic",
-    "advanced"
-   ],
    "status": "fail",
    "score": 8,
    "grade": "F",
@@ -269,14 +261,14 @@
     "manualReview": 2
    },
    "itemIds": [
-    "ACC002",
-    "ACC003",
-    "AE002"
+    "AD-0206",
+    "AD-0207",
+    "AD-0208"
    ],
    "openItemIds": [
-    "ACC002",
-    "ACC003",
-    "AE002"
+    "AD-0206",
+    "AD-0207",
+    "AD-0208"
    ],
    "manualReview": [
     {
@@ -295,10 +287,6 @@
    "title": "Hardening, support and patch level of the domain controllers",
    "shortTitle": "Domain controllers",
    "summary": "Operating system and update level as well as baseline hardening of the domain controllers",
-   "profiles": [
-    "basic",
-    "advanced"
-   ],
    "status": "fail",
    "score": 9,
    "grade": "F",
@@ -313,14 +301,14 @@
     "manualReview": 2
    },
    "itemIds": [
-    "DC001",
-    "PC-GPO-003",
-    "PC-INF-004"
+    "AD-0603",
+    "AD-0619",
+    "AD-0614"
    ],
    "openItemIds": [
-    "PC-INF-004",
-    "PC-GPO-003",
-    "DC001"
+    "AD-0614",
+    "AD-0619",
+    "AD-0603"
    ],
    "manualReview": [
     {
@@ -339,9 +327,6 @@
    "title": "Permissions on critical AD objects",
    "shortTitle": "Object ACLs",
    "summary": "Permission structures (ACLs) on security-critical objects including replication rights (DCSync among others)",
-   "profiles": [
-    "advanced"
-   ],
    "status": "fail",
    "score": 6,
    "grade": "F",
@@ -356,15 +341,15 @@
     "manualReview": 1
    },
    "itemIds": [
-    "AE005",
-    "CP-AD-081",
-    "CP-AD-054",
-    "CP-AD-127"
+    "AD-0810",
+    "AD-0801",
+    "AD-0803",
+    "AD-0809"
    ],
    "openItemIds": [
-    "CP-AD-054",
-    "CP-AD-081",
-    "AE005"
+    "AD-0803",
+    "AD-0801",
+    "AD-0810"
    ],
    "manualReview": [
     {
@@ -379,9 +364,6 @@
    "title": "Recoverability and protection of critical AD components",
    "shortTitle": "Recoverability",
    "summary": "Backup and recovery concept for domain controllers and the AD data",
-   "profiles": [
-    "advanced"
-   ],
    "status": "fail",
    "score": 41,
    "grade": "F",
@@ -396,13 +378,13 @@
     "manualReview": 2
    },
    "itemIds": [
-    "DC001",
-    "PC-OPS-001",
-    "CP-AD-080"
+    "AD-0603",
+    "AD-1201",
+    "AD-1202"
    ],
    "openItemIds": [
-    "PC-OPS-001",
-    "DC001"
+    "AD-1201",
+    "AD-0603"
    ],
    "manualReview": [
     {
@@ -437,8 +419,8 @@
       "scoreBefore": 19,
       "scoreAfter": 27,
       "itemIds": [
-       "CP-AD-054",
-       "CP-AD-081"
+       "AD-0803",
+       "AD-0801"
       ]
      }
     ]
@@ -452,7 +434,7 @@
      {
       "id": "kerberos",
       "title": "Kerberos delegation and roastable accounts",
-      "goal": "Service accounts with weak passwords, old encryption or broad delegation can be cracked or abused offline. Move them to group managed service accounts, enable AES, narrow delegation and rotate the krbtgt password. Where a finding concerns the Microsoft Entra Kerberos object (AzureADKerberos, cloud Kerberos trust), for example in CP-AD-116 or PC-KRB-003, the object is expected and is not removed: rotate its key regularly with Set-AzureADKerberosServer -RotateServerKey.",
+      "goal": "Service accounts with weak passwords, old encryption or broad delegation can be cracked or abused offline. Move them to group managed service accounts, enable AES, narrow delegation and rotate the krbtgt password. Where a finding concerns the Microsoft Entra Kerberos object (AzureADKerberos, cloud Kerberos trust), for example in AD-0703 or AD-0109, the object is expected and is not removed: rotate its key regularly with Set-AzureADKerberosServer -RotateServerKey.",
       "owner": "Active Directory team",
       "effort": "medium",
       "fail": 3,
@@ -460,15 +442,15 @@
       "scoreBefore": 48,
       "scoreAfter": 49,
       "itemIds": [
-       "PC-KRB-003",
-       "AE005",
-       "AE002"
+       "AD-0109",
+       "AD-0810",
+       "AD-0208"
       ]
      },
      {
       "id": "trusts",
       "title": "Secure the trusts and migration leftovers",
-      "goal": "A weak trust or a leftover sIDHistory lets an attacker in another domain act as an administrator here. Enable SID filtering, remove unused trusts and clean up old SIDs. Where a finding concerns the trust to kerberos.microsoftonline.com (Microsoft Entra Kerberos), for example in PC-TRUST-002, it is expected and is not removed: rotate the key of Microsoft Entra Kerberos regularly with Set-AzureADKerberosServer -RotateServerKey.",
+      "goal": "A weak trust or a leftover sIDHistory lets an attacker in another domain act as an administrator here. Enable SID filtering, remove unused trusts and clean up old SIDs. Where a finding concerns the trust to kerberos.microsoftonline.com (Microsoft Entra Kerberos), for example in AD-0102, it is expected and is not removed: rotate the key of Microsoft Entra Kerberos regularly with Set-AzureADKerberosServer -RotateServerKey.",
       "owner": "Active Directory team",
       "effort": "medium",
       "fail": 1,
@@ -476,7 +458,7 @@
       "scoreBefore": 49,
       "scoreAfter": 49,
       "itemIds": [
-       "CP-AD-083"
+       "AD-0105"
       ]
      },
      {
@@ -490,7 +472,7 @@
       "scoreBefore": 49,
       "scoreAfter": 49,
       "itemIds": [
-       "PC-INF-004"
+       "AD-0614"
       ]
      }
     ]
@@ -512,8 +494,8 @@
       "scoreBefore": 69,
       "scoreAfter": 69,
       "itemIds": [
-       "ACC002",
-       "ACC003"
+       "AD-0206",
+       "AD-0207"
       ]
      },
      {
@@ -527,8 +509,8 @@
       "scoreBefore": 69,
       "scoreAfter": 69,
       "itemIds": [
-       "CP-AD-071",
-       "CP-AD-073"
+       "AD-0108",
+       "AD-0107"
       ]
      },
      {
@@ -542,7 +524,7 @@
       "scoreBefore": 69,
       "scoreAfter": 69,
       "itemIds": [
-       "PC-GPO-003"
+       "AD-0619"
       ]
      },
      {
@@ -556,8 +538,8 @@
       "scoreBefore": 90,
       "scoreAfter": 92,
       "itemIds": [
-       "PC-OPS-001",
-       "DC001"
+       "AD-1201",
+       "AD-0603"
       ]
      }
     ]
@@ -567,7 +549,7 @@
  "notes": [],
  "items": [
   {
-   "id": "DC001",
+   "id": "AD-0603",
    "kind": "check",
    "title": "Domain Controller Replication Status",
    "area": "PG06",
@@ -622,7 +604,7 @@
    }
   },
   {
-   "id": "ACC002",
+   "id": "AD-0206",
    "kind": "check",
    "title": "Accounts with passwords that never expire",
    "area": "PG02",
@@ -634,7 +616,7 @@
    "displayStatus": "fail",
    "summary": "13 enabled accounts have a password that never expires (including the Microsoft Entra Connect account MSOL_4f2a91c3, MSOL_77c1d002).",
    "description": "Identifies accounts configured with the password never expires flag.",
-   "recommendation": "Re-enable password expiry for user accounts or migrate them to managed service accounts. For service accounts that cannot rotate passwords automatically, implement regular manual rotation.\n\nThe Entra Connect account and the Connect server need far-reaching rights and belong to Tier 0. Restrict the rights to what is necessary, rotate the password with the Entra Connect cmdlets, restrict the sign-in locations and monitor the usage. The recommendation to enable expiry or to move to a managed service account does not apply to the Entra Connect account MSOL_4f2a91c3, MSOL_77c1d002: its password is managed by Microsoft Entra Connect.\n\nSee also PC-PA-101 (only privileged accounts with a password that never expires).",
+   "recommendation": "Re-enable password expiry for user accounts or migrate them to managed service accounts. For service accounts that cannot rotate passwords automatically, implement regular manual rotation.\n\nThe Entra Connect account and the Connect server need far-reaching rights and belong to Tier 0. Restrict the rights to what is necessary, rotate the password with the Entra Connect cmdlets, restrict the sign-in locations and monitor the usage. The recommendation to enable expiry or to move to a managed service account does not apply to the Entra Connect account MSOL_4f2a91c3, MSOL_77c1d002: its password is managed by Microsoft Entra Connect.\n\nSee also AD-0314 (only privileged accounts with a password that never expires).",
    "controls": [
     "5.2 Use unique passwords"
    ],
@@ -730,7 +712,7 @@
    }
   },
   {
-   "id": "ACC003",
+   "id": "AD-0207",
    "kind": "check",
    "title": "Password Not Required",
    "area": "PG02",
@@ -742,7 +724,7 @@
    "displayStatus": "fail",
    "summary": "Service accounts exist that do not require passwords.",
    "description": "Detects enabled accounts configured with the 'password not required' flag.",
-   "recommendation": "Force password requirements on all interactive accounts. For service principals, convert them to managed service accounts or rotate credentials regularly.\n\nSee also CP-AD-129 (only pre-created computer accounts that never signed in).",
+   "recommendation": "Force password requirements on all interactive accounts. For service principals, convert them to managed service accounts or rotate credentials regularly.\n\nSee also AD-0211 (only pre-created computer accounts that never signed in).",
    "controls": [
     "5.2 Use unique passwords"
    ],
@@ -794,7 +776,7 @@
    }
   },
   {
-   "id": "AE002",
+   "id": "AD-0208",
    "kind": "check",
    "title": "AS-REP Roastable Accounts (Kerberos Pre-authentication Disabled)",
    "area": "PG02",
@@ -867,7 +849,7 @@
    }
   },
   {
-   "id": "AE005",
+   "id": "AD-0810",
    "kind": "check",
    "title": "Shadow Credentials (msDS-KeyCredentialLink)",
    "area": "PG08",
@@ -933,7 +915,7 @@
    }
   },
   {
-   "id": "PC-GPO-003",
+   "id": "AD-0619",
    "kind": "check",
    "title": "Tier 0 Audit & Logging Baseline",
    "area": "PG06",
@@ -945,7 +927,7 @@
    "displayStatus": "fail",
    "summary": "Critical Tier 0 audit/logging gaps detected (5 deviations).",
    "description": "Validates that Domain Controllers enforce advanced audit policy, PowerShell logging, and Tier 0 SACL coverage.",
-   "recommendation": "Enable advanced audit policy subcategories for Tier 0, deploy SACLs on privileged objects, and turn on PowerShell/script logging per Microsoft AD hardening guidance.\n\nSee also CP-AD-059 (logging of changes to Tier 0 objects (SACLs)), CP-AD-101 (PowerShell and command line logging), PC-OPS-005 (audit gaps on domain controllers).",
+   "recommendation": "Enable advanced audit policy subcategories for Tier 0, deploy SACLs on privileged objects, and turn on PowerShell/script logging per Microsoft AD hardening guidance.\n\nSee also AD-0621 (logging of changes to Tier 0 objects (SACLs)), AD-0915 (PowerShell and command line logging), AD-0620 (audit gaps on domain controllers).",
    "controls": [
     "8.2 Collect audit logs",
     "8.5 Collect detailed audit logs"
@@ -1009,7 +991,7 @@
    }
   },
   {
-   "id": "PC-INF-004",
+   "id": "AD-0614",
    "kind": "check",
    "title": "LLMNR / NBNS Hardened",
    "area": "PG06",
@@ -1021,7 +1003,7 @@
    "displayStatus": "fail",
    "summary": "Legacy name-resolution protocols remain enabled.",
    "description": "Verifies multicast/broadcast name resolution and WPAD are disabled per Microsoft guidance.",
-   "recommendation": "Enable the 'Turn off multicast name resolution' policy, disable NetBIOS over TCP/IP, and harden WPAD usage across all tiers—especially Tier 0/1 admin hosts.\n\nIn addition, check how NetBIOS over TCP/IP and WPAD is configured on every single computer.\n\nSee also PC-INF-002 (security of the DNS zones), CP-AD-075 (change auditing of the DNS zones), PC-DNS-101 (WPAD and ISATAP records in DNS).",
+   "recommendation": "Enable the 'Turn off multicast name resolution' policy, disable NetBIOS over TCP/IP, and harden WPAD usage across all tiers—especially Tier 0/1 admin hosts.\n\nIn addition, check how NetBIOS over TCP/IP and WPAD is configured on every single computer.\n\nSee also AD-0615 (security of the DNS zones), AD-0622 (change auditing of the DNS zones), AD-0616 (WPAD and ISATAP records in DNS).",
    "controls": [
     "4.8 Disable unnecessary services",
     "4.1 Maintain a secure configuration process"
@@ -1065,7 +1047,7 @@
     "extendedDescription": "Link-Local Multicast Name Resolution (LLMNR) and NetBIOS Name Service (NBT-NS/NBNS) are legacy name-resolution fallbacks used when DNS resolution fails. In modern enterprise networks, they are frequently unnecessary but remain enabled by default on many endpoints and servers.\n\nAdversaries exploit LLMNR/NBT-NS by responding to multicast/broadcast name queries on the local segment, impersonating the requested host and forcing victims to authenticate to the attacker-controlled system. This enables:\n- **Credential interception** (NTLM challenge/response capture) for offline cracking or relay.\n- **NTLM relay** to SMB/HTTP/LDAP/AD CS endpoints where protections (signing/EPA) are absent or misconfigured.\n- **Rapid internal foothold expansion** via “adversary-in-the-middle” positioning on a compromised subnet.\n\nThis maps directly to **MITRE ATT&CK T1557.001 (LLMNR/NBT-NS Poisoning and SMB Relay)** and commonly acts as an enabler for lateral movement and credential access.",
     "detectionGuidance": "**Required data sources**\n- Endpoint GPO registry policy state (domain GPOs linked to workstation/server OUs).\n- Local registry/WMI network adapter configuration (per endpoint/server).\n- Network telemetry (optional) for UDP/5355 and UDP/137 query/response patterns.\n\n**LLMNR detection (GPO / registry)**\n- Policy path (GPO):\n  `Computer Configuration -> Administrative Templates -> Network -> DNS Client -> Turn off multicast name resolution`\n- Registry (policy):\n  `HKLM\\Software\\Policies\\Microsoft\\Windows NT\\DNSClient`\n  - `EnableMulticast` (REG_DWORD)\n    - Secure state: **0** (policy enabled -> multicast name resolution disabled)\n\n**PowerShell (local)**\n```powershell\n# LLMNR policy value on the local machine\nGet-ItemProperty -Path 'HKLM:\\Software\\Policies\\Microsoft\\Windows NT\\DNSClient' -Name EnableMulticast -ErrorAction SilentlyContinue\n```\n\n**NBNS / NetBIOS over TCP/IP detection**\nNetBIOS state is per-interface. Common checks:\n- WMI:\n```powershell\nGet-CimInstance Win32_NetworkAdapterConfiguration -Filter \"IPEnabled=TRUE\" |\n  Select-Object Description, DHCPEnabled, TcpipNetbiosOptions\n```\n`TcpipNetbiosOptions` typical meanings:\n- 0 = Use DHCP setting\n- 1 = Enable NetBIOS over TCP/IP\n- 2 = Disable NetBIOS over TCP/IP\n\n- Registry (per interface):\n  `HKLM\\SYSTEM\\CurrentControlSet\\Services\\NetBT\\Parameters\\Interfaces\\Tcpip_{GUID}`\n  - `NetbiosOptions` (REG_DWORD) where **2** indicates disabled.\n\n**Detection caveats**\n- Disabling LLMNR/NBNS can break legacy or misconfigured environments that rely on single-label name resolution instead of DNS/FQDNs.\n- Tier impact: Treat any LLMNR/NBNS enablement in **Tier 0/1 administrative networks** as higher risk than general Tier 2 endpoints.",
     "validationSteps": "- Validate GPO application:\n```powershell\ngpresult /h \"$env:TEMP\\gp.html\"\n```\nConfirm the DNS Client policy is applied.\n\n- Validate LLMNR disabled (effective):\n```powershell\nreg query \"HKLM\\Software\\Policies\\Microsoft\\Windows NT\\DNSClient\" /v EnableMulticast\n```\nExpected: `EnableMulticast    REG_DWORD    0x0`\n\n- Validate NetBIOS state:\n```powershell\nipconfig /all | findstr /i \"NetBIOS\"\n```\nExpected: `NetBIOS over Tcpip . . . . . . . : Disabled` (for relevant adapters)\n\n- Optional network validation:\n  - Confirm reduced/absent UDP 5355 and UDP 137 name queries from managed endpoints on monitored segments.",
-    "mitigationGuidance": "1. **Stabilize DNS first (precondition)**\n   - Ensure clients use only authorized DNS servers and that internal DNS records (A/AAAA/CNAME) are correct.\n   - Remediate single-label name dependencies by enforcing FQDN usage in scripts, shortcuts, and management tooling.\n\n2. **Disable LLMNR using centralized policy**\n   - Create a dedicated GPO linked to workstation and member-server OUs (and separately to any Tier 0/1 administrative OUs if applicable).\n   - Configure:\n     `Turn off multicast name resolution = Enabled`\n   - Deploy in phases:\n     - Phase 1 (Audit): apply to a pilot OU; monitor helpdesk tickets and name-resolution logs.\n     - Phase 2 (Broader deployment): expand OU scope; enforce change control and rollback plan.\n     - Phase 3 (Enforcement): make this a baseline requirement for all Tier 1/2 assets; Tier 0/1 should be enforced earliest.\n\n3. **Disable NetBIOS over TCP/IP**\n   - Preferred enterprise method: disable via DHCP vendor class options where DHCP is authoritative for clients.\n   - Where static IPs or special subnets exist, disable NetBIOS per-interface (GPO-driven scripting or configuration management).\n   - Apply the same phased rollout as LLMNR and document explicit exceptions (with business justification and compensating controls).\n\n4. **Harden against residual NTLM relay**\n   - Even after disabling LLMNR/NBNS, maintain protections on SMB/HTTP/LDAP endpoints:\n     - Require SMB signing where applicable.\n     - Enforce LDAP signing/channel binding (covered by INF001).\n     - For AD CS/HTTP endpoints, apply Microsoft’s NTLM relay mitigations (EPA, signing, and related controls).\n\n5. **Tiering alignment**\n   - In Tier 0/1 segments, explicitly disallow link-local name resolution protocols as part of “no ambient authentication” principles.\n   - Ensure administrative access uses hardened name resolution paths and does not depend on broadcast/multicast fallback mechanisms.",
+    "mitigationGuidance": "1. **Stabilize DNS first (precondition)**\n   - Ensure clients use only authorized DNS servers and that internal DNS records (A/AAAA/CNAME) are correct.\n   - Remediate single-label name dependencies by enforcing FQDN usage in scripts, shortcuts, and management tooling.\n\n2. **Disable LLMNR using centralized policy**\n   - Create a dedicated GPO linked to workstation and member-server OUs (and separately to any Tier 0/1 administrative OUs if applicable).\n   - Configure:\n     `Turn off multicast name resolution = Enabled`\n   - Deploy in phases:\n     - Phase 1 (Audit): apply to a pilot OU; monitor helpdesk tickets and name-resolution logs.\n     - Phase 2 (Broader deployment): expand OU scope; enforce change control and rollback plan.\n     - Phase 3 (Enforcement): make this a baseline requirement for all Tier 1/2 assets; Tier 0/1 should be enforced earliest.\n\n3. **Disable NetBIOS over TCP/IP**\n   - Preferred enterprise method: disable via DHCP vendor class options where DHCP is authoritative for clients.\n   - Where static IPs or special subnets exist, disable NetBIOS per-interface (GPO-driven scripting or configuration management).\n   - Apply the same phased rollout as LLMNR and document explicit exceptions (with business justification and compensating controls).\n\n4. **Harden against residual NTLM relay**\n   - Even after disabling LLMNR/NBNS, maintain protections on SMB/HTTP/LDAP endpoints:\n     - Require SMB signing where applicable.\n     - Enforce LDAP signing/channel binding (covered by AD-0604).\n     - For AD CS/HTTP endpoints, apply Microsoft’s NTLM relay mitigations (EPA, signing, and related controls).\n\n5. **Tiering alignment**\n   - In Tier 0/1 segments, explicitly disallow link-local name resolution protocols as part of “no ambient authentication” principles.\n   - Ensure administrative access uses hardened name resolution paths and does not depend on broadcast/multicast fallback mechanisms.",
     "tierImpact": "",
     "technicalBackground": "LLMNR/NBNS allow attackers to intercept authentication attempts and relay NTLM credentials; disabling them removes a common foothold.",
     "referenceUrl": "https://learn.microsoft.com/windows/client-management/mdm/policy-csp-admx-dnsclient",
@@ -1082,7 +1064,7 @@
    }
   },
   {
-   "id": "PC-OPS-001",
+   "id": "AD-1201",
    "kind": "check",
    "title": "Domain Controller Backups & Site Coverage",
    "area": "PG12",
@@ -1152,7 +1134,7 @@
    }
   },
   {
-   "id": "CP-AD-080",
+   "id": "AD-1202",
    "kind": "check",
    "title": "No Documented and Exercised AD Forest Recovery Plan",
    "area": "PG12",
@@ -1215,7 +1197,7 @@
    }
   },
   {
-   "id": "PC-KRB-003",
+   "id": "AD-0109",
    "kind": "check",
    "title": "KRBTGT Password Rotation (Golden Ticket Resilience)",
    "area": "PG01",
@@ -1237,7 +1219,7 @@
     "tier": 0,
     "package": "kerberos",
     "assessment": "complete",
-    "riskAndImpact": "The krbtgt account is the service account of the Kerberos Key Distribution Center (KDC). Its key signs all Ticket Granting Tickets (TGTs) of the domain. Whoever knows the key can forge any ticket (“Golden Ticket”): for every account, with any group memberships and without knowing a password.\n\n**How an attacker obtains the krbtgt secret:** It already requires far-reaching rights. Typical ways are (1) DCSync, i.e. retrieving the password hashes through AD replication with the right “Replicating Directory Changes All”, for example as a Domain Admin or through a wrongly privileged account (MITRE T1003.006, see CP-AD-081); (2) reading the NTDS.dit database on a domain controller or from a DC backup or VM snapshot (T1003.003, see CP-AD-079); (3) compromising a domain controller itself.\n\n**Impact on Tier 0:** Compromise of krbtgt is in effect compromise of the domain, in the root domain of a forest possibly of the whole forest. Forged tickets survive password resets of all other accounts and stay valid until krbtgt has been rotated twice. An old password extends the period in which a secret stolen earlier can still be used. This undermines incident response and clean-up.",
+    "riskAndImpact": "The krbtgt account is the service account of the Kerberos Key Distribution Center (KDC). Its key signs all Ticket Granting Tickets (TGTs) of the domain. Whoever knows the key can forge any ticket (“Golden Ticket”): for every account, with any group memberships and without knowing a password.\n\n**How an attacker obtains the krbtgt secret:** It already requires far-reaching rights. Typical ways are (1) DCSync, i.e. retrieving the password hashes through AD replication with the right “Replicating Directory Changes All”, for example as a Domain Admin or through a wrongly privileged account (MITRE T1003.006, see AD-0801); (2) reading the NTDS.dit database on a domain controller or from a DC backup or VM snapshot (T1003.003, see AD-0303); (3) compromising a domain controller itself.\n\n**Impact on Tier 0:** Compromise of krbtgt is in effect compromise of the domain, in the root domain of a forest possibly of the whole forest. Forged tickets survive password resets of all other accounts and stay valid until krbtgt has been rotated twice. An old password extends the period in which a secret stolen earlier can still be used. This undermines incident response and clean-up.",
     "collectionNote": "",
     "details": [
      "krbtgt password last set 2024-06-15 15:06:35Z (900 days ago)."
@@ -1283,7 +1265,7 @@
    }
   },
   {
-   "id": "CP-AD-071",
+   "id": "AD-0108",
    "kind": "check",
    "title": "MachineAccountQuota Not Reduced",
    "area": "PG01",
@@ -1348,7 +1330,7 @@
    }
   },
   {
-   "id": "CP-AD-073",
+   "id": "AD-0107",
    "kind": "check",
    "title": "Pre-Windows 2000 Compatible Access Group Exposure",
    "area": "PG01",
@@ -1360,7 +1342,7 @@
    "displayStatus": "fail",
    "summary": "Anonymous users can enumerate the directory through Pre-Windows 2000 Compatible Access.",
    "description": "Detects Anonymous Logon, Everyone or other unexpected members in the legacy 'Pre-Windows 2000 Compatible Access' group.",
-   "recommendation": "Review the membership of CN=svc_legacy,CN=Users,DC=lab,DC=local and remove it when there is no documented need. Make sure that “Anonymous Logon” and “Everyone” are not members. Keep “Authenticated Users” only as long as legacy applications need it.\n\nSee also PC-ANON-001 (anonymous access through dSHeuristics), CP-AD-089 (anonymous access and null sessions by policy).",
+   "recommendation": "Review the membership of CN=svc_legacy,CN=Users,DC=lab,DC=local and remove it when there is no documented need. Make sure that “Anonymous Logon” and “Everyone” are not members. Keep “Authenticated Users” only as long as legacy applications need it.\n\nSee also AD-0106 (anonymous access through dSHeuristics), AD-0613 (anonymous access and null sessions by policy).",
    "controls": [
     "3.3 Configure data access control lists",
     "6.8 Define and maintain role-based access control"
@@ -1414,7 +1396,7 @@
    }
   },
   {
-   "id": "CP-AD-083",
+   "id": "AD-0105",
    "kind": "check",
    "title": "sIDHistory Left Over After Migration",
    "area": "PG01",
@@ -1426,7 +1408,7 @@
    "displayStatus": "fail",
    "summary": "Accounts with sIDHistory of other domains: 1; domains referenced: 1.",
    "description": "Detects user and computer accounts that still carry sIDHistory entries of other domains.",
-   "recommendation": "Re-ACL resources to the current SIDs, then clear the attribute (Set-ADUser <name> -Remove @{sidHistory=...}). Keep entries only for a documented, time-boxed migration.\n\nSee also PC-TRUST-004 (sIDHistory with SIDs of the own domain), CP-AD-112 (privileged SIDs in the SID history).",
+   "recommendation": "Re-ACL resources to the current SIDs, then clear the attribute (Set-ADUser <name> -Remove @{sidHistory=...}). Keep entries only for a documented, time-boxed migration.\n\nSee also AD-0104 (sIDHistory with SIDs of the own domain), AD-0317 (privileged SIDs in the SID history).",
    "controls": [
     "5.1 Maintain an inventory of accounts",
     "6.8 Define and maintain role-based access control"
@@ -1466,7 +1448,7 @@
     "extendedDescription": "The **`sIDHistory`** attribute is commonly used during migrations to preserve access. Left unmanaged, it becomes a durable escalation surface: attackers may abuse SID history in cross-domain scenarios or leverage it to preserve elevated access longer than intended. Microsoft Defender for Identity treats insecure SID history configurations as a security finding because of the access implications.",
     "detectionGuidance": "**Required data:**\n- User and computer objects with `sIDHistory` populated.\n- Trust configuration posture (SID filtering, selective authentication) where applicable.\n\n**PowerShell (find objects with SID history):**\n```powershell\nImport-Module ActiveDirectory\n\nGet-ADUser -LDAPFilter \"(sIDHistory=*)\" -Properties sIDHistory |\n  Select-Object SamAccountName, DistinguishedName, @{n=\"SIDHistoryCount\";e={$_.sIDHistory.Count}}\n\nGet-ADComputer -LDAPFilter \"(sIDHistory=*)\" -Properties sIDHistory |\n  Select-Object Name, DistinguishedName, @{n=\"SIDHistoryCount\";e={$_.sIDHistory.Count}}\n```",
     "validationSteps": "- Re-run `sIDHistory` inventory; confirm objects remaining are explicitly approved exceptions.\n- Verify trust settings prevent SID history misuse for unintended privilege paths.",
-    "mitigationGuidance": "1) **Establish an SID history lifecycle**\n- Treat SID history as **temporary** unless a documented exception exists.\n- Implement a cleanup plan post-migration (remove SID history where no longer required).\n\n2) **Constrain trust exposure**\n- Ensure SID filtering and selective authentication are configured appropriately for trusts (see PC-TRUST-001).\n\n3) **Monitor and alert**\n- Alert on creation/modification of `sIDHistory` and on anomalous access patterns enabled by it.\n- Use identity threat detection (e.g., Defender for Identity) to surface SID history risks.",
+    "mitigationGuidance": "1) **Establish an SID history lifecycle**\n- Treat SID history as **temporary** unless a documented exception exists.\n- Implement a cleanup plan post-migration (remove SID history where no longer required).\n\n2) **Constrain trust exposure**\n- Ensure SID filtering and selective authentication are configured appropriately for trusts (see AD-0101).\n\n3) **Monitor and alert**\n- Alert on creation/modification of `sIDHistory` and on anomalous access patterns enabled by it.\n- Use identity threat detection (e.g., Defender for Identity) to surface SID history risks.",
     "tierImpact": "Tier 0 / Tier 1 (privilege escalation across boundaries)",
     "technicalBackground": "Every SID in sIDHistory is added to the access token of the account, so a leftover entry silently grants whatever the former identity could access - including privileged groups of the old domain.",
     "referenceUrl": "https://learn.microsoft.com/windows/win32/adschema/a-sidhistory",
@@ -1479,7 +1461,7 @@
    }
   },
   {
-   "id": "CP-AD-081",
+   "id": "AD-0801",
    "kind": "check",
    "title": "Non-DC Principals with Directory Replication Rights (DCSync)",
    "area": "PG08",
@@ -1491,7 +1473,7 @@
    "displayStatus": "fail",
    "summary": "3 principals besides domain controllers hold replication rights; 2 of them can perform DCSync.",
    "description": "Detects principals other than domain controllers and Tier 0 administrators that hold the replication extended rights on the domain root.",
-   "recommendation": "Remove the replication rights from every principal that is not a domain controller or a documented directory-synchronisation account. For synchronisation accounts such as the Entra Connect connector, keep the account in Tier 0, restrict where it can log on and monitor its use.\n\nThe Entra Connect account and the Connect server need far-reaching rights and belong to Tier 0. Restrict the rights to what is necessary, rotate the password with the Entra Connect cmdlets, restrict the sign-in locations and monitor the usage. For the Entra Connect account MSOL_4f2a91c3 the replication rights are needed for password hash synchronisation; they are not removed, instead the account and the Connect server are protected like Tier 0.\n\nSee also PC-PATH-001 (attack path analysis across rights and memberships).",
+   "recommendation": "Remove the replication rights from every principal that is not a domain controller or a documented directory-synchronisation account. For synchronisation accounts such as the Entra Connect connector, keep the account in Tier 0, restrict where it can log on and monitor its use.\n\nThe Entra Connect account and the Connect server need far-reaching rights and belong to Tier 0. Restrict the rights to what is necessary, rotate the password with the Entra Connect cmdlets, restrict the sign-in locations and monitor the usage. For the Entra Connect account MSOL_4f2a91c3 the replication rights are needed for password hash synchronisation; they are not removed, instead the account and the Connect server are protected like Tier 0.\n\nSee also AD-1301 (attack path analysis across rights and memberships).",
    "controls": [
     "6.8 Define and maintain role-based access control",
     "3.3 Configure data access control lists",
@@ -1552,7 +1534,7 @@
    }
   },
   {
-   "id": "CP-AD-054",
+   "id": "AD-0803",
    "kind": "check",
    "title": "AdminSDHolder ACL Grants Control to Unexpected Principals",
    "area": "PG08",
@@ -1617,7 +1599,7 @@
    }
   },
   {
-   "id": "CP-AD-127",
+   "id": "AD-0809",
    "kind": "check",
    "title": "Delegated Managed Service Accounts Allow Taking Over Any Account (BadSuccessor)",
    "area": "PG08",
