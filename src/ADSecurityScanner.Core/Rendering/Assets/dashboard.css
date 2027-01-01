@@ -227,6 +227,7 @@ nav { padding: 12px 0; flex: 1; }
 .phase-head h3 { font: 700 16px/1.2 var(--sans); text-transform: uppercase; }
 .phase-head .when { font: 11px/1 var(--mono); color: var(--muted); margin-left: auto; }
 .pkg { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr) 110px 120px; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--hair); align-items: start; }
+.pkg.short { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr) 110px; }
 .pkg b { display: block; }
 .pkg .goal { color: var(--muted); font-size: 13px; }
 .pkg .fl { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }

@@ -53,6 +53,9 @@ internal abstract class DashboardRenderer
     /// <summary>The statuses the status split always shows, also when no entry has them.</summary>
     protected abstract IReadOnlyList<string> AlwaysShown { get; }
 
+    /// <summary>The action plan says how the score would change with every package.</summary>
+    protected virtual bool ShowForecast => true;
+
     /// <summary>Lists show the code of an area before its short title.</summary>
     protected virtual bool ListAreaCodes => false;
 
@@ -311,16 +314,17 @@ internal abstract class DashboardRenderer
         return new
         {
             scoreNow = Doc.ScoreNow,
-            scoreAfter = phases.Count > 0 ? phases[^1].ScoreAfter : Doc.ScoreNow,
+            forecast = ShowForecast,
+            scoreAfter = !ShowForecast ? null : phases.Count > 0 ? phases[^1].ScoreAfter : Doc.ScoreNow,
             // the course of the score: only when every package has a score before and after
-            course = phases.Count > 0 && scores.All(s => s is not null),
-            note = Doc.PlanNote,
+            course = ShowForecast && phases.Count > 0 && scores.All(s => s is not null),
+            note = ShowForecast ? Doc.PlanNote : string.Empty,
             phases = phases.Select(p => new
             {
                 number = p.Number,
                 title = p.Title,
                 when = p.When,
-                scoreAfter = p.ScoreAfter,
+                scoreAfter = ShowForecast ? p.ScoreAfter : null,
                 packages = p.Packages.Select((k, n) => PackageModel(p, n + 1, k))
             })
         };
@@ -344,8 +348,8 @@ internal abstract class DashboardRenderer
             },
             ["fail"] = k.Fail,
             ["objects"] = k.Objects,
-            ["scoreBefore"] = k.ScoreBefore,
-            ["scoreAfter"] = k.ScoreAfter,
+            ["scoreBefore"] = ShowForecast ? k.ScoreBefore : null,
+            ["scoreAfter"] = ShowForecast ? k.ScoreAfter : null,
             ["items"] = k.ItemIds,
             // the Group Policy object of a package (security-baseline-scanner)
             ["gpo"] = k.Gpo.IsObject() ? new { name = k.Gpo.Str("name"), id = k.Gpo.Str("id"), link = k.Gpo.Str("link") } : null

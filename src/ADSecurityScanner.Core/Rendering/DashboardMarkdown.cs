@@ -16,7 +16,7 @@ internal static class DashboardMarkdown
     /// <summary>What only the page needs: texts of the user interface, routes and styles, and plain copies of a formatted text.</summary>
     private static readonly HashSet<string> PageOnly = new(StringComparer.Ordinal)
     {
-        "labels", "itemsRoute", "areaChart", "listAreaCodes", "statusShown", "severities", "href", "crit", "css", "route", "icon", "keepOrder", "rec"
+        "labels", "itemsRoute", "areaChart", "listAreaCodes", "statusShown", "severities", "href", "crit", "css", "route", "icon", "keepOrder", "rec", "forecast"
     };
 
     public static string Render(JsonElement model)

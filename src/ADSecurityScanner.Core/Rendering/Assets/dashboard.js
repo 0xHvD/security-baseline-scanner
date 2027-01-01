@@ -18,6 +18,7 @@
   var SEV = D.severities;
   var SEVRANK = { critical: 4, high: 3, medium: 2, low: 1, info: 0 };
   /* the display statuses in their sort order: not met, risk accepted, to check by hand, not assessable, not applicable, met */
+  var FORECAST = D.plan.forecast;   // the action plan shows the score after every package
   var STATUS = ['fail', 'accepted', 'manual', 'notAssessable', 'notApplicable', 'pass'];
   var ORDER = {};
   STATUS.forEach(function (s, i) { ORDER[s] = i; });
@@ -217,7 +218,7 @@
           return row;
         }) },
       { name: L.navPlan, columns: [{ key: 'no', label: 'Nr.', width: 6 }, { key: 'title', label: L.packages, width: 44 }, { key: 'goal', label: L.description, width: 60 }, { key: 'owner', label: L.owner, width: 26 },
-        { key: 'effort', label: L.effort, width: 22 }, n('fail', SL.fail), n('before', L.scoreToday), n('after', L.scoreAfter), { key: 'findings', label: L.findings, width: 50 }],
+        { key: 'effort', label: L.effort, width: 22 }, n('fail', SL.fail)].concat(FORECAST ? [n('before', L.scoreToday), n('after', L.scoreAfter)] : [], [{ key: 'findings', label: L.findings, width: 50 }]),
         rows: [].concat.apply([], D.plan.phases.map(function (ph) { return ph.packages.map(function (p) { return { no: p.no, title: p.title, goal: p.goal, owner: p.owner, effort: p.effort, fail: p.fail, before: p.scoreBefore == null ? '' : p.scoreBefore, after: p.scoreAfter == null ? '' : p.scoreAfter, findings: p.items.join(', ') }; }); })) }
     ];
     if (reviewItems.length) {
@@ -867,12 +868,12 @@
 
   /* one work package as a row (the module of a scanner can draw it in its own way: H.packageView) */
   function packageRow(p) {
-    return '<div class="pkg"><div><b>' + esc(p.no) + ' ' + esc(p.title) + '</b><span class="goal">' + esc(p.goal) + '</span>' +
+    return '<div class="pkg' + (FORECAST ? '' : ' short') + '"><div><b>' + esc(p.no) + ' ' + esc(p.title) + '</b><span class="goal">' + esc(p.goal) + '</span>' +
       (p.gpo && p.gpo.link ? '<span class="goal mono">' + esc(p.gpo.link) + '</span>' : '') + '<div class="fl">' +
       p.items.map(function (f) { return '<button type="button" data-finding="' + esc(f) + '"' + tip(f, (itemById[f] || {}).title || '') + '>' + esc(f) + '</button>'; }).join('') + '</div></div>' +
       '<div><span class="k">' + esc(L.owner) + '</span>' + esc(p.owner || '–') + '</div><div><span class="k">' + esc(L.effort) + '</span>' + esc(p.effort || '–') + '</div>' +
       '<div class="num"><span class="k">' + esc(L.findings) + '</span>✗ ' + p.fail + '</div>' +
-      '<div class="num"><span class="k">' + esc(L.scoreAfter) + '</span>' + course(p.scoreBefore, p.scoreAfter) + '</div></div>';
+      (FORECAST ? '<div class="num"><span class="k">' + esc(L.scoreAfter) + '</span>' + course(p.scoreBefore, p.scoreAfter) + '</div>' : '') + '</div>';
   }
 
   function viewPlan() {
@@ -884,7 +885,7 @@
     } else {
       html += '<div class="grid g-12"><section class="panel span-4"><div class="kpis" style="margin-top:0;border-top:0;grid-template-columns:1fr 1fr">' +
         '<div class="kpi"><div class="k">' + esc(L.scoreToday) + '</div><div class="v">' + scoreText(D.plan.scoreNow) + '</div></div>' +
-        '<div class="kpi"><div class="k">' + esc(L.scoreAfterPlan) + '</div><div class="v">' + scoreText(D.plan.scoreAfter) + '</div></div>' +
+        (FORECAST ? '<div class="kpi"><div class="k">' + esc(L.scoreAfterPlan) + '</div><div class="v">' + scoreText(D.plan.scoreAfter) + '</div></div>' : '') +
         '<div class="kpi"><div class="k">' + esc(L.packages) + '</div><div class="v">' + packages + '</div></div>' +
         '<div class="kpi"><div class="k">' + esc(L.openItems) + '</div><div class="v">' + allFindings().filter(isOpen).length + '</div></div></div></section>' +
         (D.plan.course ? '<section class="panel span-8"><div class="panel-head"><div><h3>' + esc(L.scoreCourse) + '</h3><div class="sub">' + esc(L.scoreCourseSub) + '</div></div></div><div class="chart">' + scoreCourse(760, 200, false) + '</div></section>' : '') +
@@ -892,7 +893,7 @@
       D.plan.phases.forEach(function (ph) {
         var when = [ph.when, ph.scoreAfter == null ? '' : L.scoreAfter + ' ' + ph.scoreAfter].filter(Boolean).join(' · ');
         html += '<section class="phase"><div class="phase-head"><span class="num">' + ph.number + '</span><h3>' + esc(ph.title) + '</h3>' + (when ? '<span class="when">' + esc(when) + '</span>' : '') + '</div>' +
-          (H.packageView ? '' : '<div class="pkg pkg-head"><span>' + esc(L.packages) + '</span><span>' + esc(L.owner) + '</span><span>' + esc(L.effort) + '</span><span>' + esc(L.findings) + '</span><span>' + esc(L.scoreAfter) + '</span></div>') +
+          (H.packageView ? '' : '<div class="pkg pkg-head' + (FORECAST ? '' : ' short') + '"><span>' + esc(L.packages) + '</span><span>' + esc(L.owner) + '</span><span>' + esc(L.effort) + '</span><span>' + esc(L.findings) + '</span>' + (FORECAST ? '<span>' + esc(L.scoreAfter) + '</span>' : '') + '</div>') +
           ph.packages.map(function (p) { ids = ids.concat(p.items); return H.packageView ? H.packageView(p, ph) : packageRow(p); }).join('') + '</section>';
       });
     }

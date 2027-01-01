@@ -188,6 +188,7 @@ internal sealed class FindingsModel
     /// <exception cref="InvalidDataException">The file is not a findings file of format 4.0.</exception>
     public FindingsModel(string json)
     {
+        Source = json;
         JsonElement root;
         try
         {
@@ -245,6 +246,9 @@ internal sealed class FindingsModel
             _byId.TryAdd(item.Id, item);
         }
     }
+
+    /// <summary>The findings file as read.</summary>
+    public string Source { get; }
 
     public string Kind { get; }
 
