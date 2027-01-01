@@ -713,12 +713,14 @@
           (rvOpen(r.status) ? ' ' + sevChip(r.severity) : '') + ' — ' + esc(m.title) + (r.comment ? '<span class="rv-c">' + esc(L.comment) + ': ' + esc(r.comment) + '</span>' : '') + '</span></li>';
       }).join('') + '</ul><p style="margin-top:10px"><a class="link-btn" href="#/manual?area=' + encodeURIComponent(a.id) + '">' + esc(L.rateNow) + ' →</a></p></div>';
     }
+    if (H.areaEnd) { html += '<div id="area-end"></div>'; }   // a module fills it after the page is drawn
     var prev = D.areas[pos - 1], next = D.areas[pos + 1];
     html += '<div style="display:flex;justify-content:space-between;margin-top:30px;gap:12px">' +
       (prev ? '<a class="link-btn" href="#/area/' + encodeURIComponent(prev.id) + '">← ' + esc(prev.code + ' ' + prev.short) + '</a>' : '<span></span>') +
       (next ? '<a class="link-btn" href="#/area/' + encodeURIComponent(next.id) + '">' + esc(next.code + ' ' + next.short) + ' →</a>' : '<span></span>') + '</div>';
     main.innerHTML = html;
     current.list = results.map(function (f) { return f.id; });
+    if (H.areaEnd) { H.areaEnd(a, document.getElementById('area-end')); }
   }
 
   /* one entry as a row: the module adds the lines under the title (H.rowDetail), facts next to the status (H.rowFacts) and the tag of a
