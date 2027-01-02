@@ -4,6 +4,10 @@ All notable changes to the Security Scanner. The version is set in `Directory.Bu
 
 ## Unreleased
 
+### Export as a drop-down list
+
+- The dashboard has one drop-down list for the export instead of one button per format.
+
 ### No leftovers of earlier versions
 
 - The schema describes only the current findings file: the layouts 1.x and 3.x, the former tool names and the profiles Basic and Advanced are removed.

@@ -240,10 +240,21 @@
     var out = ADSSExport.build(format, exportCtx(), list.map(exportView), { reviews: reviewList(), sheets: extraSheets() });
     saveFile(fileBase() + '-' + L.itemsFile + '.' + out.ext, out.content, out.mime);
   }
+  /* the export as a drop-down list; attribute: the name of the attribute that holds the format of an entry */
+  function exportMenu(attribute, title) {
+    return '<details class="xmenu"><summary class="toggle"' + (title ? ' title="' + esc(title) + '"' : '') + '>' + esc(L.export) + ' ▾</summary><div class="xmenu-list">' +
+      ADSSExport.formats.map(function (x) { return '<button type="button" ' + attribute + '="' + x + '">' + (x === 'md' ? 'Markdown' : x.toUpperCase()) + '</button>'; }).join('') + '</div></details>';
+  }
+  /* an open list closes after a choice, a click next to it and Esc; Esc then does not close the window around it */
+  document.addEventListener('click', function (e) {
+    Array.prototype.forEach.call(document.querySelectorAll('.xmenu[open]'), function (m) { if (!m.firstChild.contains(e.target)) { m.open = false; } });
+  });
+  document.addEventListener('keydown', function (e) {
+    var m = e.key === 'Escape' && document.querySelector('.xmenu[open]');
+    if (m) { e.preventDefault(); e.stopPropagation(); m.open = false; m.firstChild.focus(); }
+  }, true);
   function exportBar(scope) {
-    return '<div class="export-bar"><span class="lbl">' + esc(L.export) + '</span>' + ADSSExport.formats.map(function (f) {
-      return '<button type="button" class="toggle" data-export="' + f + '" title="' + esc(L.export + ': ' + f.toUpperCase()) + '">' + (f === 'md' ? 'Markdown' : f.toUpperCase()) + '</button>';
-    }).join('') + (scope ? '<label class="scope"><input type="checkbox" id="x-scope"> ' + esc(L.exportScope) + '</label>' : '') + '</div>';
+    return '<div class="export-bar">' + exportMenu('data-export') + (scope ? '<label class="scope"><input type="checkbox" id="x-scope"> ' + esc(L.exportScope) + '</label>' : '') + '</div>';
   }
   var filtered = null;
 
@@ -280,7 +291,7 @@
   var main = null;
   var current = { key: null, path: null, list: [] };
   var api = {
-    D: D, L: L, M: M, SL: SL, P: P, SEV: SEV, UNRATED: UNRATED, esc: esc, cap: cap, sevLabel: sevLabel, sq: sq, tip: tip, sevChip: sevChip, sevCell: sevCell,
+    D: D, L: L, M: M, SL: SL, P: P, SEV: SEV, UNRATED: UNRATED, esc: esc, cap: cap, sevLabel: sevLabel, sq: sq, tip: tip, exportMenu: exportMenu, sevChip: sevChip, sevCell: sevCell,
     statusChip: statusChip, statusLegend: statusLegend, isOpen: isOpen, num: num, plural: plural, pl: pl, cnt: cnt, areaById: areaById, areaShort: areaShort,
     areaCode: areaCode, areaRef: areaRef, hrefWith: hrefWith, itemsHref: itemsHref, getFinding: getFinding, allFindings: allFindings, countOpen: countOpen, navItem: navItem, navGroup: navGroup, navRow: navRow, areaRows: areaRows,
     saveFile: saveFile, fileBase: fileBase, exportBar: exportBar, groupNoteBefore: groupNoteBefore,
